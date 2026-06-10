@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R3 Customs — Admin Panel</title>
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #080808;
+  --surface: #101010;
+  --card:    #141414;
+  --border:  #1e1e1e;
+  --border2: #2a2a2a;
+  --accent:  #7A1F1F;
+  --accent2: #5D1717;
+  --red:     #ef4444;
+  --yellow:  #f59e0b;
+  --white:   #f0f0f0;
+  --gray:    #666;
+  --light:   #999;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  min-height:100vh;
+}
+
+/* ── LOGIN ─────────────────────────────────────────────── */
+#login-screen {
+  min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(122,31,31,0.08) 0%, transparent 60%),
+    var(--bg);
+}
+
+.login-box {
+  width:100%; max-width:420px;
+  padding:3rem;
+  background:var(--surface);
+  border:1px solid var(--border2);
+}
+
+.login-logo {
+  display:flex; align-items:center; gap:0.75rem;
+  margin-bottom:2.5rem;
+}
+
+.logo-hex {
+  width:44px; height:44px;
+  background:var(--accent);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Oswald',sans-serif;
+  font-size:1.3rem; color:#fff;
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+}
+
+.login-brand {
+  font-family:'Oswald',sans-serif;
+  font-size:1.4rem; letter-spacing:0.1em;
+}
+
+.login-brand span { color:var(--accent); }
+
+.login-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem; font-weight:700; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--gray);
+  margin-bottom:2rem;
+}
+
+.login-box h2 {
+  font-family:'Oswald',sans-serif;
+  font-size:2.2rem; letter-spacing:0.04em;
+  margin-bottom:0.5rem;
+}
+
+.login-box h2 span { color:var(--accent); }
+
+.field { margin-bottom:1.2rem; }
+
+.field label {
+  display:block;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem; font-weight:700; letter-spacing:0.15em;
+  text-transform:uppercase; color:var(--gray);
+  margin-bottom:0.45rem;
+}
+
+.field input, .field textarea, .field select {
+  width:100%; padding:0.75rem 1rem;
+  background:var(--card); border:1px solid var(--border2);
+  color:var(--white); font-family:'Inter',sans-serif;
+  font-size:0.95rem; outline:none;
+  transition:border-color 0.2s;
+}
+
+.field input:focus, .field textarea:focus, .field select:focus {
+  border-color:var(--accent);
+}
+
+.field textarea { resize:vertical; min-height:80px; }
+
+.btn {
+  width:100%; padding:0.85rem;
+  background:var(--accent); color:#fff;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.9rem; font-weight:700; letter-spacing:0.15em;
+  text-transform:uppercase; border:none; cursor:pointer;
+  transition:background 0.2s;
+}
+
+.btn:hover { background:var(--accent2); }
+
+.btn-sm {
+  padding:0.45rem 1rem; font-size:0.75rem;
+  width:auto; display:inline-block;
+}
+
+.btn-outline {
+  background:transparent; color:var(--white);
+  border:1px solid var(--border2);
+}
+
+.btn-outline:hover { border-color:var(--accent); color:var(--accent); background:transparent; }
+
+.btn-danger {
+  background:var(--red); color:#fff;
+}
+
+.btn-danger:hover { background:#dc2626; }
+
+.btn-warn {
+  background:var(--yellow); color:#000;
+}
+
+.btn-warn:hover { background:#d97706; }
+
+.login-error {
+  color:var(--red); font-size:0.85rem;
+  margin-top:0.75rem; display:none;
+}
+
+/* ── APP SHELL ─────────────────────────────────────────── */
+#app { display:none; min-height:100vh; }
+
+.app-layout {
+  display:grid;
+  grid-template-columns:240px 1fr;
+  min-height:100vh;
+}
+
+/* ── SIDEBAR ───────────────────────────────────────────── */
+.sidebar {
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex; flex-direction:column;
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+}
+
+.sidebar-header {
+  padding:1.5rem;
+  border-bottom:1px solid var(--border);
+}
+
+.sidebar-logo {
+  display:flex; align-items:center; gap:0.6rem;
+}
+
+.sidebar-brand {
+  font-family:'Oswald',sans-serif;
+  font-size:1.1rem; letter-spacing:0.1em;
+}
+
+.sidebar-brand span { color:var(--accent); }
+
+.client-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.65rem; font-weight:600; letter-spacing:0.15em;
+  text-transform:uppercase; color:var(--gray);
+  margin-top:0.3rem;
+}
+
+.sidebar-nav { padding:1rem 0; flex:1; }
+
+.nav-section {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.6rem; font-weight:700; letter-spacing:0.2em;
+  text-transform:uppercase; color:var(--gray);
+  padding:0.75rem 1.5rem 0.35rem;
+}
+
+.nav-item {
+  display:flex; align-items:center; gap:0.75rem;
+  padding:0.65rem 1.5rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; font-weight:500; letter-spacing:0.06em;
+  color:var(--light); cursor:pointer;
+  transition:all 0.15s; border-left:3px solid transparent;
+  user-select:none;
+}
+
+.nav-item:hover { color:var(--white); background:var(--card); }
+
+.nav-item.active {
+  color:var(--accent); background:rgba(122,31,31,0.08);
+  border-left-color:var(--accent);
+}
+
+.nav-icon { font-size:1rem; width:18px; text-align:center; }
+
+.sidebar-footer {
+  padding:1rem 1.5rem;
+  border-top:1px solid var(--border);
+}
+
+.built-by {
+  font-size:0.65rem; color:var(--gray);
+  font-family:'Barlow Condensed',sans-serif; letter-spacing:0.08em;
+}
+
+.built-by a { color:var(--accent); text-decoration:none; }
+
+.logout-btn {
+  margin-top:0.75rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem; font-weight:700; letter-spacing:0.12em;
+  text-transform:uppercase; color:var(--gray);
+  background:none; border:1px solid var(--border2);
+  padding:0.45rem 1rem; cursor:pointer; width:100%;
+  transition:all 0.2s;
+}
+
+.logout-btn:hover { color:var(--red); border-color:var(--red); }
+
+/* ── MAIN CONTENT ──────────────────────────────────────── */
+.main-content { padding:2rem; overflow-y:auto; }
+
+.panel { display:none; }
+.panel.active { display:block; }
+
+.panel-header {
+  display:flex; align-items:center;
+  justify-content:space-between;
+  margin-bottom:2rem; flex-wrap:wrap; gap:1rem;
+}
+
+.panel-title {
+  font-family:'Oswald',sans-serif;
+  font-size:2rem; letter-spacing:0.04em;
+}
+
+.panel-title span { color:var(--accent); }
+
+/* ── DASHBOARD STATS ───────────────────────────────────── */
+.stats-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:1rem; margin-bottom:2rem;
+}
+
+.stat-card {
+  background:var(--card); border:1px solid var(--border2);
+  padding:1.25rem;
+}
+
+.stat-card-num {
+  font-family:'Oswald',sans-serif;
+  font-size:2.5rem; color:var(--accent); line-height:1;
+}
+
+.stat-card-label {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem; font-weight:700; letter-spacing:0.15em;
+  text-transform:uppercase; color:var(--gray); margin-top:0.3rem;
+}
+
+.activity-feed {
+  background:var(--card); border:1px solid var(--border2);
+  padding:1.25rem;
+}
+
+.activity-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.7rem; font-weight:700; letter-spacing:0.18em;
+  text-transform:uppercase; color:var(--accent);
+  margin-bottom:1rem;
+}
+
+.activity-item {
+  display:flex; align-items:center; gap:0.75rem;
+  padding:0.5rem 0;
+  border-bottom:1px solid var(--border);
+  font-size:0.85rem; color:var(--light);
+}
+
+.activity-item:last-child { border-bottom:none; }
+
+.activity-dot {
+  width:6px; height:6px; border-radius:50%;
+  background:var(--accent); flex-shrink:0;
+}
+
+/* ── CARDS / TABLES ────────────────────────────────────── */
+.item-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:1rem;
+}
+
+.item-card {
+  background:var(--card); border:1px solid var(--border2);
+  overflow:hidden; transition:border-color 0.2s;
+}
+
+.item-card:hover { border-color:var(--border2); }
+
+.item-card-img {
+  width:100%; height:160px; object-fit:cover;
+  background:var(--surface);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.75rem; letter-spacing:0.1em; color:var(--gray);
+}
+
+.item-card-img img {
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+
+.item-card-body { padding:1rem; }
+
+.item-card-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:1rem; font-weight:700; letter-spacing:0.06em;
+  text-transform:uppercase; margin-bottom:0.3rem;
+}
+
+.item-card-meta {
+  font-size:0.8rem; color:var(--gray); margin-bottom:0.75rem;
+}
+
+.item-card-actions {
+  display:flex; gap:0.5rem; flex-wrap:wrap;
+}
+
+.tag {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.65rem; font-weight:700; letter-spacing:0.12em;
+  text-transform:uppercase; padding:0.2rem 0.6rem;
+  border-radius:0;
+}
+
+.tag-accent { background:rgba(122,31,31,0.12); color:var(--accent); }
+.tag-gray  { background:rgba(255,255,255,0.06); color:var(--gray); }
+.tag-red   { background:rgba(239,68,68,0.15); color:var(--red); }
+.tag-yellow{ background:rgba(245,158,11,0.15); color:var(--yellow); }
+
+/* ── MODAL ─────────────────────────────────────────────── */
+.modal-overlay {
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none; align-items:center; justify-content:center;
+  z-index:200; padding:1rem;
+}
+
+.modal-overlay.open { display:flex; }
+
+.modal {
+  background:var(--surface); border:1px solid var(--border2);
+  width:100%; max-width:560px;
+  max-height:90vh; overflow-y:auto;
+  padding:2rem;
+}
+
+.modal-header {
+  display:flex; align-items:center;
+  justify-content:space-between; margin-bottom:1.5rem;
+}
+
+.modal-title {
+  font-family:'Oswald',sans-serif;
+  font-size:1.6rem; letter-spacing:0.04em;
+}
+
+.modal-title span { color:var(--accent); }
+
+.modal-close {
+  background:none; border:none; color:var(--gray);
+  font-size:1.4rem; cursor:pointer; line-height:1;
+  transition:color 0.2s;
+}
+
+.modal-close:hover { color:var(--red); }
+
+.modal-actions {
+  display:flex; gap:0.75rem; margin-top:1.5rem;
+  justify-content:flex-end;
+}
+
+/* ── TOGGLE ────────────────────────────────────────────── */
+.toggle-row {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0.75rem 0; border-bottom:1px solid var(--border);
+}
+
+.toggle-row:last-child { border-bottom:none; }
+
+.toggle-label {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; font-weight:600; letter-spacing:0.06em;
+  color:var(--white);
+}
+
+.toggle-desc {
+  font-size:0.78rem; color:var(--gray); margin-top:0.15rem;
+}
+
+.toggle {
+  position:relative; width:44px; height:24px;
+  flex-shrink:0;
+}
+
+.toggle input { opacity:0; width:0; height:0; position:absolute; }
+
+.toggle-slider {
+  position:absolute; inset:0;
+  background:var(--border2); cursor:pointer;
+  transition:0.2s;
+}
+
+.toggle-slider::before {
+  content:''; position:absolute;
+  width:18px; height:18px; background:#fff;
+  left:3px; top:3px; transition:0.2s;
+}
+
+.toggle input:checked + .toggle-slider { background:var(--accent); }
+.toggle input:checked + .toggle-slider::before { transform:translateX(20px); }
+
+/* ── FORM GRID ─────────────────────────────────────────── */
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+
+.field-hint {
+  font-size:0.75rem; color:var(--gray); margin-top:0.3rem;
+}
+
+/* ── HOURS TABLE ───────────────────────────────────────── */
+.hours-table { width:100%; border-collapse:collapse; }
+
+.hours-table td {
+  padding:0.6rem 0.5rem; border-bottom:1px solid var(--border);
+  font-size:0.9rem;
+}
+
+.hours-table td:first-child {
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:600; letter-spacing:0.06em;
+  color:var(--light); width:110px;
+}
+
+.hours-table input {
+  background:var(--card); border:1px solid var(--border2);
+  color:var(--white); padding:0.4rem 0.6rem;
+  font-family:'Inter',sans-serif; font-size:0.85rem;
+  width:100%; outline:none;
+}
+
+.hours-table input:focus { border-color:var(--accent); }
+
+/* ── IMAGE UPLOAD ──────────────────────────────────────── */
+.img-upload-zone {
+  border:2px dashed var(--border2);
+  padding:2rem; text-align:center;
+  cursor:pointer; transition:border-color 0.2s;
+  margin-bottom:0.5rem;
+}
+
+.img-upload-zone:hover { border-color:var(--accent); }
+
+.img-upload-zone input { display:none; }
+
+.img-upload-zone p {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.8rem; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--gray);
+}
+
+.img-preview {
+  display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;
+}
+
+.img-thumb {
+  width:80px; height:80px; object-fit:cover;
+  border:1px solid var(--border2); position:relative;
+}
+
+/* ── ANNOUNCEMENT BANNER ───────────────────────────────── */
+.announcement-preview {
+  background:var(--accent); color:#fff;
+  padding:0.75rem 1.5rem; margin-bottom:1.5rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; font-weight:700; letter-spacing:0.08em;
+  display:none;
+}
+
+/* ── TOAST ─────────────────────────────────────────────── */
+.toast {
+  position:fixed; bottom:2rem; right:2rem;
+  background:var(--accent); color:#fff;
+  padding:0.85rem 1.5rem;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; font-weight:700; letter-spacing:0.1em;
+  z-index:300; transform:translateY(100px);
+  transition:transform 0.3s; pointer-events:none;
+}
+
+.toast.show { transform:translateY(0); }
+.toast.error { background:var(--red); color:#fff; }
+
+/* ── EMPTY STATE ───────────────────────────────────────── */
+.empty-state {
+  text-align:center; padding:4rem 2rem;
+  border:1px dashed var(--border2);
+}
+
+.empty-icon { font-size:3rem; margin-bottom:1rem; }
+
+.empty-state p {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:0.85rem; letter-spacing:0.1em;
+  text-transform:uppercase; color:var(--gray);
+  margin-bottom:1.5rem;
+}
+
+/* ── COLOR PICKER ROW ──────────────────────────────────── */
+.color-row {
+  display:flex; align-items:center; gap:1rem; margin-bottom:1rem;
+}
+
+.color-swatch {
+  width:36px; height:36px; border:2px solid var(--border2);
+  cursor:pointer; flex-shrink:0;
+}
+
+/* ── SCROLLBAR ─────────────────────────────────────────── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:var(--bg); }
+::-webkit-scrollbar-thumb { background:var(--border2); }
+::-webkit-scrollbar-thumb:hover { background:var(--gray); }
+
+/* ── RESPONSIVE ────────────────────────────────────────── */
+@media(max-width:768px){
+  .app-layout { grid-template-columns:1fr; }
+  .sidebar { position:relative; height:auto; }
+  .form-row { grid-template-columns:1fr; }
+}
+</style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+<!-- ══ LOGIN ═══════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <img src="data:image/png;base64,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" alt="R3 Customs LLC" style="height:44px;width:auto;object-fit:contain;">
+      <div>
+        <div style="font-size:0.65rem;color:var(--gray);font-family:'Barlow Condensed',sans-serif;letter-spacing:0.1em;margin-top:0.25rem">ADMIN PORTAL</div>
+      </div>
+    </div>
+    <h2>Sign <span>In</span></h2>
+    <p style="font-size:0.85rem;color:var(--gray);margin-bottom:1.5rem;line-height:1.6">Manage your inventory, services, and site content.</p>
+    <div class="field">
+      <label>Username</label>
+      <input type="text" id="login-user" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn" onclick="doLogin()">Sign In</button>
+    <p class="login-error" id="login-error">Incorrect username or password.</p>
+    <a href="index.html" style="display:block;text-align:center;margin-top:1.25rem;font-family:'Barlow Condensed',sans-serif;font-size:0.78rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--gray)'">← Back to Site</a>
+    <p style="font-size:0.72rem;color:var(--gray);margin-top:1rem;text-align:center">
+      Powered by <a href="https://sentinelcybersolution.com" target="_blank" style="color:var(--accent);text-decoration:none">Sentinel Cyber Solution</a>
+    </p>
+  </div>
+</div>
+
+<!-- ══ APP ════════════════════════════════════════════════ -->
+<div id="app">
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <img src="data:image/png;base64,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" alt="R3 Customs" style="height:28px;width:auto;object-fit:contain;">
+          <div>
+            <div class="sidebar-brand" style="font-size:0.85rem">Admin Panel</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">Overview</div>
+        <div class="nav-item active" onclick="showPanel('dashboard')">
+          <span class="nav-icon">📊</span> Dashboard
+        </div>
+
+        <div class="nav-section">Content</div>
+        <div class="nav-item" onclick="showPanel('inventory')">
+          <span class="nav-icon">🔫</span> Inventory
+        </div>
+        <div class="nav-item" onclick="showPanel('repairs')">
+          <span class="nav-icon">🔧</span> Our Work
+        </div>
+        <div class="nav-item" onclick="showPanel('services')">
+          <span class="nav-icon">📋</span> Services
+        </div>
+        <div class="nav-item" onclick="showPanel('announcements')">
+          <span class="nav-icon">📢</span> Announcements
+        </div>
+
+        <div class="nav-section">Business</div>
+        <div class="nav-item" onclick="showPanel('business')">
+          <span class="nav-icon">🏢</span> Business Info
+        </div>
+        <div class="nav-item" onclick="showPanel('hours')">
+          <span class="nav-icon">🕐</span> Hours
+        </div>
+        <div class="nav-item" onclick="showPanel('socials')">
+          <span class="nav-icon">📱</span> Social Links
+        </div>
+
+        <div class="nav-section">Site</div>
+        <div class="nav-item" onclick="showPanel('settings')">
+          <span class="nav-icon">⚙️</span> Site Settings
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="built-by">Built by <a href="https://sentinelcybersolution.com" target="_blank">Sentinel Cyber Solution</a></div>
+        <a href="index.html" class="logout-btn" style="display:block;text-align:center;text-decoration:none;margin-bottom:0.5rem;">← Back to Site</a>
+        <button class="logout-btn" onclick="doLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- DASHBOARD -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="panel-header">
+          <div class="panel-title">Dashboard <span>Overview</span></div>
+        </div>
+        <div class="stats-grid" id="dash-stats"></div>
+        <div class="activity-feed">
+          <div class="activity-title">Recent Activity</div>
+          <div id="activity-list">
+            <div class="activity-item"><div class="activity-dot"></div>Welcome to your admin panel — everything is ready.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="panel" id="panel-inventory">
+        <div class="panel-header">
+          <div class="panel-title">Firearm <span>Inventory</span></div>
+          <button class="btn btn-sm" onclick="openModal('inventory')">+ Add Firearm</button>
+        </div>
+        <div class="item-grid" id="inventory-grid">
+          <div class="empty-state">
+            <div class="empty-icon">🔫</div>
+            <p>No firearms added yet</p>
+            <button class="btn btn-sm" onclick="openModal('inventory')">Add Your First Listing</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUR WORK / REPAIRS -->
+      <div class="panel" id="panel-repairs">
+        <div class="panel-header">
+          <div class="panel-title">Our <span>Work</span></div>
+          <button class="btn btn-sm" onclick="openModal('repair')">+ Add Job</button>
+        </div>
+        <div class="item-grid" id="repairs-grid">
+          <div class="empty-state">
+            <div class="empty-icon">🔧</div>
+            <p>No repair jobs added yet</p>
+            <button class="btn btn-sm" onclick="openModal('repair')">Add Your First Job</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES -->
+      <div class="panel" id="panel-services">
+        <div class="panel-header">
+          <div class="panel-title">Our <span>Services</span></div>
+          <button class="btn btn-sm" onclick="openModal('service')">+ Add Service</button>
+        </div>
+        <div class="item-grid" id="services-grid">
+          <div class="empty-state">
+            <div class="empty-icon">📋</div>
+            <p>No services added yet</p>
+            <button class="btn btn-sm" onclick="openModal('service')">Add Your First Service</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANNOUNCEMENTS -->
+      <div class="panel" id="panel-announcements">
+        <div class="panel-header">
+          <div class="panel-title">Site <span>Announcements</span></div>
+        </div>
+        <div id="announcement-preview" class="announcement-preview"></div>
+        <div style="background:var(--card);border:1px solid var(--border2);padding:1.5rem;margin-bottom:1.5rem">
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Show Announcement Banner</div>
+              <div class="toggle-desc">Displays a banner at the top of your site</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="ann-active" >
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="field" style="margin-top:1rem">
+            <label>Announcement Text</label>
+            <input type="text" id="ann-text" placeholder="e.g. New inventory just arrived! Stop by this weekend." oninput="previewAnnouncement()">
+          </div>
+          <div class="field">
+            <label>Link (optional)</label>
+            <input type="text" id="ann-link" placeholder="e.g. https://facebook.com/r3customs">
+          </div>
+          <button class="btn" onclick="saveAnnouncement()" style="margin-top:0.5rem">Save Announcement</button>
+        </div>
+      </div>
+
+      <!-- BUSINESS INFO -->
+      <div class="panel" id="panel-business">
+        <div class="panel-header">
+          <div class="panel-title">Business <span>Info</span></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border2);padding:1.5rem;max-width:600px">
+          <div class="form-row">
+            <div class="field">
+              <label>Business Name</label>
+              <input type="text" id="biz-name" placeholder="R3 Customs LLC">
+            </div>
+            <div class="field">
+              <label>Owner Name</label>
+              <input type="text" id="biz-owner" placeholder="Mickie Ray">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Phone</label>
+              <input type="tel" id="biz-phone" placeholder="(903) 522-3992">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" id="biz-email" placeholder="mickie.ray@r3customsllc.com">
+            </div>
+          </div>
+          <div class="field">
+            <label>Address</label>
+            <input type="text" id="biz-address" placeholder="123 Main St, City, TX">
+          </div>
+          <div class="field">
+            <label>FFL License Number</label>
+            <input type="text" id="biz-ffl" placeholder="5-XX-XXX-XX-XX-XXXXX">
+          </div>
+          <div class="field">
+            <label>About / Business Description</label>
+            <textarea id="biz-about" placeholder="Tell customers about R3 Customs LLC..."></textarea>
+          </div>
+          <button class="btn" onclick="saveBusinessInfo()">Save Business Info</button>
+        </div>
+      </div>
+
+      <!-- HOURS -->
+      <div class="panel" id="panel-hours">
+        <div class="panel-header">
+          <div class="panel-title">Business <span>Hours</span></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border2);padding:1.5rem;max-width:500px">
+          <table class="hours-table" id="hours-table"></table>
+          <button class="btn" onclick="saveHours()" style="margin-top:1.5rem">Save Hours</button>
+        </div>
+      </div>
+
+      <!-- SOCIALS -->
+      <div class="panel" id="panel-socials">
+        <div class="panel-header">
+          <div class="panel-title">Social <span>Links</span></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border2);padding:1.5rem;max-width:500px">
+          <div class="field">
+            <label>Facebook</label>
+            <input type="url" id="soc-fb" placeholder="https://facebook.com/r3customsllc">
+          </div>
+          <div class="field">
+            <label>Instagram</label>
+            <input type="url" id="soc-ig" placeholder="https://instagram.com/r3customs">
+          </div>
+          <div class="field">
+            <label>YouTube</label>
+            <input type="url" id="soc-yt" placeholder="https://youtube.com/@r3customs">
+          </div>
+          <div class="field">
+            <label>Twitter / X</label>
+            <input type="url" id="soc-tw" placeholder="https://twitter.com/r3customs">
+          </div>
+          <button class="btn" onclick="saveSocials()">Save Social Links</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="panel" id="panel-settings">
+        <div class="panel-header">
+          <div class="panel-title">Site <span>Settings</span></div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border2);padding:1.5rem;max-width:500px;margin-bottom:1.5rem">
+          <div class="field">
+            <label>Site Title</label>
+            <input type="text" id="set-title" placeholder="R3 Customs LLC">
+          </div>
+          <div class="field">
+            <label>Tagline</label>
+            <input type="text" id="set-tagline" placeholder="East Texas FFL Dealer & Gunsmith">
+          </div>
+          <div class="field">
+            <label>Accent Color</label>
+            <div class="color-row">
+              <input type="color" id="set-color" value="#7A1F1F" class="color-swatch" onchange="previewColor(this.value)">
+              <span style="font-size:0.85rem;color:var(--gray)" id="color-hex">#7A1F1F</span>
+            </div>
+            <div class="field-hint">This changes the accent color across the entire site.</div>
+          </div>
+          <div class="field">
+            <label>Admin Password</label>
+            <input type="password" id="set-pass" placeholder="Enter new password">
+            <div class="field-hint">Leave blank to keep current password.</div>
+          </div>
+          <button class="btn" onclick="saveSettings()">Save Settings</button>
+        </div>
+
+        <div style="background:var(--card);border:1px solid var(--border2);padding:1.5rem;max-width:500px">
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem">Danger Zone</div>
+          <button class="btn btn-danger btn-sm" onclick="clearAllData()">Reset All Site Data</button>
+          <p style="font-size:0.78rem;color:var(--gray);margin-top:0.75rem">This will delete all inventory, repairs, services, and settings. Cannot be undone.</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══ MODALS ══════════════════════════════════════════════ -->
+
+<!-- INVENTORY MODAL -->
+<div class="modal-overlay" id="modal-inventory">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="inv-modal-title">Add <span>Firearm</span></div>
+      <button class="modal-close" onclick="closeModal('inventory')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Gun Name / Model</label>
+        <input type="text" id="inv-name" placeholder="e.g. Glock 19 Gen 5">
+      </div>
+      <div class="field">
+        <label>Category</label>
+        <select id="inv-category">
+          <option value="handguns">Handgun</option>
+          <option value="rifles">Rifle</option>
+          <option value="shotguns">Shotgun</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label>Caliber / Details</label>
+      <input type="text" id="inv-caliber" placeholder="e.g. 9mm · 3 magazines included">
+    </div>
+    <div class="field">
+      <label>Description <span style="color:var(--gray);font-weight:400">(optional)</span></label>
+      <textarea id="inv-desc" placeholder="Condition, features, notes..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Price</label>
+        <input type="text" id="inv-price" placeholder="Contact for Pricing or $850">
+      </div>
+      <div class="field">
+        <label>Original Price <span style="color:var(--gray);font-weight:400">(if on sale)</span></label>
+        <input type="text" id="inv-original-price" placeholder="e.g. $1,100">
+      </div>
+    </div>
+    <div class="field">
+      <label>Photo URL <span style="color:var(--gray);font-weight:400">(paste image link)</span></label>
+      <input type="url" id="inv-photo" placeholder="https://...">
+      <div class="field-hint">Upload photo to Google Drive, Imgur, or similar — paste the direct image link here.</div>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);padding:1rem;margin-top:0.5rem">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Available</div>
+          <div class="toggle-desc">Shows as Available on site</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="inv-available" checked><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">On Sale</div>
+          <div class="toggle-desc">Displays red SALE tag</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="inv-sale"><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Show Description</div>
+          <div class="toggle-desc">Display description text on site</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="inv-show-desc" checked><span class="toggle-slider"></span></label>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Featured on Homepage</div>
+          <div class="toggle-desc">Shows in homepage preview section</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="inv-featured"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <input type="hidden" id="inv-edit-id">
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('inventory')">Cancel</button>
+      <button class="btn btn-sm" onclick="saveInventoryItem()">Save Firearm</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPAIR MODAL -->
+<div class="modal-overlay" id="modal-repair">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="rep-modal-title">Add <span>Job</span></div>
+      <button class="modal-close" onclick="closeModal('repair')">✕</button>
+    </div>
+    <div class="field">
+      <label>Job Title</label>
+      <input type="text" id="rep-title" placeholder="e.g. 1970s S&W Model 10 Restoration">
+    </div>
+    <div class="field">
+      <label>Type</label>
+      <select id="rep-type">
+        <option value="Restoration">Restoration</option>
+        <option value="Repair">Repair</option>
+        <option value="Custom Work">Custom Work</option>
+        <option value="Cleaning">Cleaning</option>
+        <option value="Optics">Optics Mount</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea id="rep-desc" placeholder="Describe the work done..."></textarea>
+    </div>
+    <div class="form-row">
+      <div class="field">
+        <label>Before Photo URL</label>
+        <input type="url" id="rep-before" placeholder="https://...">
+      </div>
+      <div class="field">
+        <label>After Photo URL</label>
+        <input type="url" id="rep-after" placeholder="https://...">
+      </div>
+    </div>
+    <div class="field-hint" style="margin-bottom:1rem">Upload before/after photos to Google Drive or Imgur, paste the direct links above.</div>
+    <div style="background:var(--bg);border:1px solid var(--border);padding:1rem">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">Featured on Homepage</div>
+          <div class="toggle-desc">Shows in homepage recent work section</div>
+        </div>
+        <label class="toggle"><input type="checkbox" id="rep-featured"><span class="toggle-slider"></span></label>
+      </div>
+    </div>
+    <input type="hidden" id="rep-edit-id">
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('repair')">Cancel</button>
+      <button class="btn btn-sm" onclick="saveRepairItem()">Save Job</button>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-overlay" id="modal-service">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="svc-modal-title">Add <span>Service</span></div>
+      <button class="modal-close" onclick="closeModal('service')">✕</button>
+    </div>
+    <div class="field">
+      <label>Service Name</label>
+      <input type="text" id="svc-name" placeholder="e.g. Gun Repairs">
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea id="svc-desc" placeholder="Describe this service..."></textarea>
+    </div>
+    <div class="field">
+      <label>Icon Number / Label</label>
+      <input type="text" id="svc-icon" placeholder="e.g. 01">
+    </div>
+    <input type="hidden" id="svc-edit-id">
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('service')">Cancel</button>
+      <button class="btn btn-sm" onclick="saveServiceItem()">Save Service</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ── SECURITY HELPERS ─────────────────────────────────────
+async function hashPassword(password) {
+  const msgBuffer = new TextEncoder().encode(password);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function obfuscate(data) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+
+function deobfuscate(str) {
+  try {
+    return JSON.parse(decodeURIComponent(escape(atob(str))));
+  } catch(e) {
+    return null;
+  }
+}
+
+// ── SESSION MANAGEMENT ────────────────────────────────────
+const SESSION_KEY = 'r3_session';
+const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
+let sessionTimer = null;
+
+function startSession() {
+  const expiry = Date.now() + SESSION_TIMEOUT;
+  sessionStorage.setItem(SESSION_KEY, expiry.toString());
+  resetSessionTimer();
+}
+
+function resetSessionTimer() {
+  clearTimeout(sessionTimer);
+  sessionTimer = setTimeout(() => {
+    sessionStorage.removeItem(SESSION_KEY);
+    doLogout();
+    showToast('Session expired. Please sign in again.', 'error');
+  }, SESSION_TIMEOUT);
+}
+
+function isSessionValid() {
+  const expiry = sessionStorage.getItem(SESSION_KEY);
+  if (!expiry) return false;
+  if (Date.now() > parseInt(expiry)) {
+    sessionStorage.removeItem(SESSION_KEY);
+    return false;
+  }
+  return true;
+}
+
+// Reset timer on any user activity
+['mousedown','keydown','touchstart','scroll'].forEach(evt => {
+  document.addEventListener(evt, () => {
+    if (isSessionValid()) resetSessionTimer();
+  }, { passive: true });
+});
+
+// ── RATE LIMITING ─────────────────────────────────────────
+const RATE_KEY = 'r3_attempts';
+const MAX_ATTEMPTS = 5;
+const LOCKOUT_TIME = 15 * 60 * 1000; // 15 minutes
+
+function getRateData() {
+  try {
+    const raw = localStorage.getItem(RATE_KEY);
+    return raw ? JSON.parse(raw) : { attempts: 0, lockedUntil: 0 };
+  } catch(e) {
+    return { attempts: 0, lockedUntil: 0 };
+  }
+}
+
+function isLockedOut() {
+  const rate = getRateData();
+  if (rate.lockedUntil && Date.now() < rate.lockedUntil) {
+    const mins = Math.ceil((rate.lockedUntil - Date.now()) / 60000);
+    return mins;
+  }
+  return false;
+}
+
+function recordFailedAttempt() {
+  const rate = getRateData();
+  rate.attempts = (rate.attempts || 0) + 1;
+  if (rate.attempts >= MAX_ATTEMPTS) {
+    rate.lockedUntil = Date.now() + LOCKOUT_TIME;
+    rate.attempts = 0;
+  }
+  localStorage.setItem(RATE_KEY, JSON.stringify(rate));
+  return rate;
+}
+
+function clearAttempts() {
+  localStorage.removeItem(RATE_KEY);
+}
+
+// ═══════════════════════════════════════════════════════════
+// STORAGE HELPERS
+// ═══════════════════════════════════════════════════════════
+const STORE_KEY = 'r3customs_admin';
+const DEFAULT_ACCENT = '#7A1F1F';
+const LEGACY_ACCENTS = ['#' + '22c55e', '#' + '16a34a', '#' + 'a0cfd3', '#' + '7ab8bd'];
+
+function normalizeAccentColor(color) {
+  if (!color) return DEFAULT_ACCENT;
+  const value = String(color).trim();
+  return LEGACY_ACCENTS.includes(value.toLowerCase()) ? DEFAULT_ACCENT : value;
+}
+
+function getData() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return getDefaultData();
+    return deobfuscate(raw) || getDefaultData();
+  } catch(e) {
+    return getDefaultData();
+  }
+}
+
+function saveData(data) {
+  localStorage.setItem(STORE_KEY, obfuscate(data));
+}
+
+function getDefaultData() {
+  return {
+    auth: { user: 'admin', passHash: 'a97522e79df04bd2b20cb11f451f4b99a10e82855e5510a020d0c28b972e4e84' },
+    inventory: [],
+    repairs: [],
+    services: [
+      { id: uid(), name: 'Gun Repairs', desc: 'Mechanical repairs on rifles, handguns, and shotguns. Trigger jobs, timing corrections, feeding issues, and more.', icon: '01' },
+      { id: uid(), name: 'Restorations & Refinishing', desc: 'Bringing old and neglected firearms back to life. Rust removal, bluing, parkerizing, and wood stock refinishing.', icon: '02' },
+      { id: uid(), name: 'Firearm Sales', desc: 'Handguns, rifles, and shotguns available for in-person purchase. Browse inventory online and come in to buy.', icon: '03' },
+      { id: uid(), name: 'FFL Transfers', desc: 'Licensed FFL and SOT holder. Standard and NFA item transfers at competitive rates.', icon: '04' },
+      { id: uid(), name: 'Cleaning & Maintenance', desc: 'Professional disassembly, cleaning, lubrication, and reassembly.', icon: '05' },
+      { id: uid(), name: 'Optics Mounting', desc: 'Proper mounting, torque, and bore sighting for scopes, red dots, and magnifiers.', icon: '06' },
+    ],
+    announcement: { active: false, text: '', link: '' },
+    business: { name: 'R3 Customs LLC', owner: 'Mickie Ray', phone: '(903) 522-3992', email: 'mickie.ray@r3customsllc.com', address: '266 King Ranch Rd, Kilgore, TX 75662', ffl: '5-75-183-01-8K-42588', about: 'R3 Customs LLC is a federally licensed FFL 01 dealer and gunsmith serving East Texas. We offer firearm sales, gunsmithing, repairs, restorations, and FFL transfers. Licensed, professional, and straightforward.' },
+    hours: {
+      Monday: '9:00 AM - 6:00 PM',
+      Tuesday: '9:00 AM - 6:00 PM',
+      Wednesday: '9:00 AM - 6:00 PM',
+      Thursday: '9:00 AM - 6:00 PM',
+      Friday: '9:00 AM - 6:00 PM',
+      Saturday: '10:00 AM - 4:00 PM',
+      Sunday: 'Closed',
+    },
+    socials: { fb: '', ig: '', yt: '', tw: '' },
+    settings: { title: 'R3 Customs LLC', tagline: 'East Texas FFL Dealer & Gunsmith', color: '#7A1F1F' },
+    activity: ['Welcome to your admin panel — everything is ready.'],
+  };
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+}
+
+// ═══════════════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════════════
+async function doLogin() {
+  const lockMins = isLockedOut();
+  const err = document.getElementById('login-error');
+
+  if (lockMins) {
+    err.textContent = `Too many attempts. Try again in ${lockMins} minute${lockMins > 1 ? 's' : ''}.`;
+    err.style.display = 'block';
+    return;
+  }
+
+  const data = getData();
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value;
+  const hashedInput = await hashPassword(pass);
+  const storedHash  = data.auth.passHash || await hashPassword('r3customs2025');
+
+  if (user === data.auth.user && hashedInput === storedHash) {
+    clearAttempts();
+    startSession();
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    err.style.display = 'none';
+    err.textContent = 'Incorrect username or password.';
+    initApp();
+  } else {
+    const rate = recordFailedAttempt();
+    const remaining = MAX_ATTEMPTS - rate.attempts;
+    if (rate.lockedUntil) {
+      err.textContent = 'Too many failed attempts. Locked for 15 minutes.';
+    } else {
+      err.textContent = `Incorrect credentials. ${remaining} attempt${remaining !== 1 ? 's' : ''} remaining.`;
+    }
+    err.style.display = 'block';
+  }
+}
+
+// Check for existing valid session on page load
+window.addEventListener('load', () => {
+  if (isSessionValid()) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    initApp();
+    resetSessionTimer();
+  }
+});
+
+document.getElementById('login-pass').addEventListener('keypress', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function doLogout() {
+  sessionStorage.removeItem(SESSION_KEY);
+  clearTimeout(sessionTimer);
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('login-user').value = '';
+  document.getElementById('login-pass').value = '';
+}
+
+// ═══════════════════════════════════════════════════════════
+// APP INIT
+// ═══════════════════════════════════════════════════════════
+function initApp() {
+  loadDashboard();
+  loadInventoryGrid();
+  loadRepairsGrid();
+  loadServicesGrid();
+  loadBusinessForm();
+  loadHoursTable();
+  loadSocialsForm();
+  loadSettingsForm();
+  loadAnnouncementForm();
+}
+
+// ═══════════════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════════════
+function showPanel(name) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════════════
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (type === 'error' ? ' error' : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════════
+function loadDashboard() {
+  const data = getData();
+  const available = data.inventory.filter(i => i.available).length;
+  const onSale    = data.inventory.filter(i => i.sale).length;
+
+  const stats = [
+    { num: data.inventory.length, label: 'Total Listings' },
+    { num: available, label: 'Available' },
+    { num: data.inventory.length - available, label: 'Unavailable' },
+    { num: onSale, label: 'On Sale' },
+    { num: data.repairs.length, label: 'Work Showcases' },
+    { num: data.services.length, label: 'Services Listed' },
+  ];
+
+  document.getElementById('dash-stats').innerHTML = stats.map(s => `
+    <div class="stat-card">
+      <div class="stat-card-num">${s.num}</div>
+      <div class="stat-card-label">${s.label}</div>
+    </div>
+  `).join('');
+
+  const actList = document.getElementById('activity-list');
+  actList.innerHTML = (data.activity || []).slice(-8).reverse().map(a => `
+    <div class="activity-item"><div class="activity-dot"></div>${a}</div>
+  `).join('') || '<div class="activity-item"><div class="activity-dot"></div>No activity yet.</div>';
+}
+
+function addActivity(msg) {
+  const data = getData();
+  if (!data.activity) data.activity = [];
+  data.activity.push(`${new Date().toLocaleDateString()} — ${msg}`);
+  if (data.activity.length > 20) data.activity = data.activity.slice(-20);
+  saveData(data);
+}
+
+// ═══════════════════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════════════════
+function openModal(type, id = null) {
+  if (type === 'inventory') {
+    document.getElementById('inv-modal-title').innerHTML = id ? 'Edit <span>Firearm</span>' : 'Add <span>Firearm</span>';
+    clearInvForm();
+    if (id) {
+      const item = getData().inventory.find(i => i.id === id);
+      if (item) populateInvForm(item);
+    }
+    document.getElementById('modal-inventory').classList.add('open');
+  } else if (type === 'repair') {
+    document.getElementById('rep-modal-title').innerHTML = id ? 'Edit <span>Job</span>' : 'Add <span>Job</span>';
+    clearRepForm();
+    if (id) {
+      const item = getData().repairs.find(i => i.id === id);
+      if (item) populateRepForm(item);
+    }
+    document.getElementById('modal-repair').classList.add('open');
+  } else if (type === 'service') {
+    document.getElementById('svc-modal-title').innerHTML = id ? 'Edit <span>Service</span>' : 'Add <span>Service</span>';
+    clearSvcForm();
+    if (id) {
+      const item = getData().services.find(i => i.id === id);
+      if (item) populateSvcForm(item);
+    }
+    document.getElementById('modal-service').classList.add('open');
+  }
+}
+
+function closeModal(type) {
+  document.getElementById('modal-' + type).classList.remove('open');
+}
+
+// close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+// ═══════════════════════════════════════════════════════════
+// INVENTORY
+// ═══════════════════════════════════════════════════════════
+function clearInvForm() {
+  ['inv-name','inv-caliber','inv-desc','inv-price','inv-original-price','inv-photo','inv-edit-id'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('inv-category').value = 'handguns';
+  document.getElementById('inv-available').checked = true;
+  document.getElementById('inv-sale').checked = false;
+  document.getElementById('inv-show-desc').checked = true;
+  document.getElementById('inv-featured').checked = false;
+}
+
+function populateInvForm(item) {
+  document.getElementById('inv-name').value = item.name || '';
+  document.getElementById('inv-caliber').value = item.caliber || '';
+  document.getElementById('inv-desc').value = item.desc || '';
+  document.getElementById('inv-price').value = item.price || '';
+  document.getElementById('inv-original-price').value = item.originalPrice || '';
+  document.getElementById('inv-photo').value = item.photo || '';
+  document.getElementById('inv-category').value = item.category || 'handguns';
+  document.getElementById('inv-available').checked = !!item.available;
+  document.getElementById('inv-sale').checked = !!item.sale;
+  document.getElementById('inv-show-desc').checked = item.showDesc !== false;
+  document.getElementById('inv-featured').checked = !!item.featured;
+  document.getElementById('inv-edit-id').value = item.id;
+}
+
+function saveInventoryItem() {
+  const name = document.getElementById('inv-name').value.trim();
+  if (!name) { showToast('Please enter a gun name.', 'error'); return; }
+
+  const data = getData();
+  const editId = document.getElementById('inv-edit-id').value;
+
+  const item = {
+    id:            editId || uid(),
+    name,
+    caliber:       document.getElementById('inv-caliber').value.trim(),
+    desc:          document.getElementById('inv-desc').value.trim(),
+    price:         document.getElementById('inv-price').value.trim() || 'Contact for Pricing',
+    originalPrice: document.getElementById('inv-original-price').value.trim(),
+    photo:         document.getElementById('inv-photo').value.trim(),
+    category:      document.getElementById('inv-category').value,
+    available:     document.getElementById('inv-available').checked,
+    sale:          document.getElementById('inv-sale').checked,
+    showDesc:      document.getElementById('inv-show-desc').checked,
+    featured:      document.getElementById('inv-featured').checked,
+    updatedAt:     new Date().toISOString(),
+  };
+
+  if (editId) {
+    const idx = data.inventory.findIndex(i => i.id === editId);
+    if (idx !== -1) data.inventory[idx] = item;
+    addActivity(`Updated listing: ${name}`);
+  } else {
+    data.inventory.push(item);
+    addActivity(`Added new listing: ${name}`);
+  }
+
+  saveData(data);
+  closeModal('inventory');
+  loadInventoryGrid();
+  loadDashboard();
+  showToast(editId ? 'Listing updated!' : 'Firearm added!');
+}
+
+function deleteInventoryItem(id) {
+  if (!confirm('Remove this listing?')) return;
+  const data = getData();
+  const item = data.inventory.find(i => i.id === id);
+  data.inventory = data.inventory.filter(i => i.id !== id);
+  addActivity(`Removed listing: ${item ? item.name : id}`);
+  saveData(data);
+  loadInventoryGrid();
+  loadDashboard();
+  showToast('Listing removed.');
+}
+
+function toggleAvailable(id) {
+  const data = getData();
+  const item = data.inventory.find(i => i.id === id);
+  if (item) {
+    item.available = !item.available;
+    addActivity(`${item.name} marked as ${item.available ? 'Available' : 'Unavailable'}`);
+    saveData(data);
+    loadInventoryGrid();
+    loadDashboard();
+    showToast(`Marked as ${item.available ? 'Available' : 'Unavailable'}`);
+  }
+}
+
+function loadInventoryGrid() {
+  const data = getData();
+  const grid = document.getElementById('inventory-grid');
+
+  if (!data.inventory.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔫</div><p>No firearms added yet</p><button class="btn btn-sm" onclick="openModal('inventory')">Add Your First Listing</button></div>`;
+    return;
+  }
+
+  grid.innerHTML = data.inventory.map(item => `
+    <div class="item-card">
+      <div class="item-card-img">
+        ${item.photo ? `<img src="${item.photo}" alt="${item.name}" onerror="this.parentElement.innerHTML='No Photo'">` : 'No Photo'}
+      </div>
+      <div class="item-card-body">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem">
+          <span class="tag ${item.available ? 'tag-accent' : 'tag-gray'}">${item.available ? '● Available' : '○ Unavailable'}</span>
+          ${item.sale ? '<span class="tag tag-red">SALE</span>' : ''}
+          ${item.featured ? '<span class="tag tag-yellow">Featured</span>' : ''}
+          <span class="tag tag-gray">${item.category}</span>
+        </div>
+        <div class="item-card-name">${item.name}</div>
+        <div class="item-card-meta">${item.caliber || ''} ${item.price ? '· ' + item.price : ''}</div>
+        <div class="item-card-actions">
+          <button class="btn btn-outline btn-sm" onclick="openModal('inventory','${item.id}')">Edit</button>
+          <button class="btn btn-warn btn-sm" onclick="toggleAvailable('${item.id}')">${item.available ? 'Mark Unavailable' : 'Mark Available'}</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteInventoryItem('${item.id}')">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// REPAIRS
+// ═══════════════════════════════════════════════════════════
+function clearRepForm() {
+  ['rep-title','rep-desc','rep-before','rep-after','rep-edit-id'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('rep-type').value = 'Restoration';
+  document.getElementById('rep-featured').checked = false;
+}
+
+function populateRepForm(item) {
+  document.getElementById('rep-title').value  = item.title || '';
+  document.getElementById('rep-type').value   = item.type || 'Restoration';
+  document.getElementById('rep-desc').value   = item.desc || '';
+  document.getElementById('rep-before').value = item.before || '';
+  document.getElementById('rep-after').value  = item.after || '';
+  document.getElementById('rep-featured').checked = !!item.featured;
+  document.getElementById('rep-edit-id').value = item.id;
+}
+
+function saveRepairItem() {
+  const title = document.getElementById('rep-title').value.trim();
+  if (!title) { showToast('Please enter a job title.', 'error'); return; }
+
+  const data   = getData();
+  const editId = document.getElementById('rep-edit-id').value;
+
+  const item = {
+    id:       editId || uid(),
+    title,
+    type:     document.getElementById('rep-type').value,
+    desc:     document.getElementById('rep-desc').value.trim(),
+    before:   document.getElementById('rep-before').value.trim(),
+    after:    document.getElementById('rep-after').value.trim(),
+    featured: document.getElementById('rep-featured').checked,
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (editId) {
+    const idx = data.repairs.findIndex(i => i.id === editId);
+    if (idx !== -1) data.repairs[idx] = item;
+    addActivity(`Updated job: ${title}`);
+  } else {
+    data.repairs.push(item);
+    addActivity(`Added repair job: ${title}`);
+  }
+
+  saveData(data);
+  closeModal('repair');
+  loadRepairsGrid();
+  loadDashboard();
+  showToast(editId ? 'Job updated!' : 'Job added!');
+}
+
+function deleteRepairItem(id) {
+  if (!confirm('Remove this job?')) return;
+  const data = getData();
+  const item = data.repairs.find(i => i.id === id);
+  data.repairs = data.repairs.filter(i => i.id !== id);
+  addActivity(`Removed job: ${item ? item.title : id}`);
+  saveData(data);
+  loadRepairsGrid();
+  loadDashboard();
+  showToast('Job removed.');
+}
+
+function loadRepairsGrid() {
+  const data = getData();
+  const grid = document.getElementById('repairs-grid');
+
+  if (!data.repairs.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">🔧</div><p>No repair jobs added yet</p><button class="btn btn-sm" onclick="openModal('repair')">Add Your First Job</button></div>`;
+    return;
+  }
+
+  grid.innerHTML = data.repairs.map(item => `
+    <div class="item-card">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px">
+        <div class="item-card-img" style="height:100px">
+          ${item.before ? `<img src="${item.before}" alt="Before" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='Before'">` : 'Before'}
+        </div>
+        <div class="item-card-img" style="height:100px;background:var(--card)">
+          ${item.after ? `<img src="${item.after}" alt="After" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.innerHTML='After'">` : 'After'}
+        </div>
+      </div>
+      <div class="item-card-body">
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.6rem">
+          <span class="tag tag-accent">${item.type}</span>
+          ${item.featured ? '<span class="tag tag-yellow">Featured</span>' : ''}
+        </div>
+        <div class="item-card-name">${item.title}</div>
+        <div class="item-card-meta" style="margin-bottom:0.75rem">${item.desc ? item.desc.substring(0,80) + '...' : ''}</div>
+        <div class="item-card-actions">
+          <button class="btn btn-outline btn-sm" onclick="openModal('repair','${item.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteRepairItem('${item.id}')">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SERVICES
+// ═══════════════════════════════════════════════════════════
+function clearSvcForm() {
+  ['svc-name','svc-desc','svc-icon','svc-edit-id'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+}
+
+function populateSvcForm(item) {
+  document.getElementById('svc-name').value  = item.name || '';
+  document.getElementById('svc-desc').value  = item.desc || '';
+  document.getElementById('svc-icon').value  = item.icon || '';
+  document.getElementById('svc-edit-id').value = item.id;
+}
+
+function saveServiceItem() {
+  const name = document.getElementById('svc-name').value.trim();
+  if (!name) { showToast('Please enter a service name.', 'error'); return; }
+
+  const data   = getData();
+  const editId = document.getElementById('svc-edit-id').value;
+
+  const item = {
+    id:   editId || uid(),
+    name,
+    desc: document.getElementById('svc-desc').value.trim(),
+    icon: document.getElementById('svc-icon').value.trim(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (editId) {
+    const idx = data.services.findIndex(i => i.id === editId);
+    if (idx !== -1) data.services[idx] = item;
+    addActivity(`Updated service: ${name}`);
+  } else {
+    data.services.push(item);
+    addActivity(`Added service: ${name}`);
+  }
+
+  saveData(data);
+  closeModal('service');
+  loadServicesGrid();
+  showToast(editId ? 'Service updated!' : 'Service added!');
+}
+
+function deleteServiceItem(id) {
+  if (!confirm('Remove this service?')) return;
+  const data = getData();
+  const item = data.services.find(i => i.id === id);
+  data.services = data.services.filter(i => i.id !== id);
+  addActivity(`Removed service: ${item ? item.name : id}`);
+  saveData(data);
+  loadServicesGrid();
+  showToast('Service removed.');
+}
+
+function loadServicesGrid() {
+  const data = getData();
+  const grid = document.getElementById('services-grid');
+
+  if (!data.services.length) {
+    grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📋</div><p>No services added yet</p><button class="btn btn-sm" onclick="openModal('service')">Add Your First Service</button></div>`;
+    return;
+  }
+
+  grid.innerHTML = data.services.map(item => `
+    <div class="item-card">
+      <div class="item-card-body">
+        <div style="font-family:'Oswald',sans-serif;font-size:2.5rem;color:var(--accent);opacity:0.2;line-height:1;margin-bottom:0.5rem">${item.icon || '—'}</div>
+        <div class="item-card-name">${item.name}</div>
+        <div class="item-card-meta" style="margin-bottom:0.75rem">${item.desc ? item.desc.substring(0,100) + '...' : ''}</div>
+        <div class="item-card-actions">
+          <button class="btn btn-outline btn-sm" onclick="openModal('service','${item.id}')">Edit</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteServiceItem('${item.id}')">Remove</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+// ANNOUNCEMENTS
+// ═══════════════════════════════════════════════════════════
+function loadAnnouncementForm() {
+  const data = getData();
+  const ann  = data.announcement || {};
+  document.getElementById('ann-active').checked = !!ann.active;
+  document.getElementById('ann-text').value     = ann.text || '';
+  document.getElementById('ann-link').value     = ann.link || '';
+  previewAnnouncement();
+}
+
+function previewAnnouncement() {
+  const text    = document.getElementById('ann-text').value;
+  const preview = document.getElementById('announcement-preview');
+  if (text) {
+    preview.style.display = 'block';
+    preview.textContent   = text;
+  } else {
+    preview.style.display = 'none';
+  }
+}
+
+function saveAnnouncement() {
+  const text   = document.getElementById('ann-text').value.trim();
+  const active = document.getElementById('ann-active').checked;
+  if (active && !text) {
+    showToast('Please enter announcement text before enabling.', 'error');
+    return;
+  }
+  const data = getData();
+  data.announcement = {
+    active,
+    text,
+    link: document.getElementById('ann-link').value.trim(),
+  };
+  addActivity(`Announcement ${active ? 'enabled: ' + text : 'disabled'}`);
+  saveData(data);
+  showToast(active ? 'Announcement is now live!' : 'Announcement turned off.');
+}
+
+// ═══════════════════════════════════════════════════════════
+// BUSINESS INFO
+// ═══════════════════════════════════════════════════════════
+function loadBusinessForm() {
+  const b = getData().business || {};
+  document.getElementById('biz-name').value    = b.name    || '';
+  document.getElementById('biz-owner').value   = b.owner   || '';
+  document.getElementById('biz-phone').value   = b.phone   || '';
+  document.getElementById('biz-email').value   = b.email   || '';
+  document.getElementById('biz-address').value = b.address || '';
+  document.getElementById('biz-ffl').value     = b.ffl     || '';
+  document.getElementById('biz-about').value   = b.about   || '';
+}
+
+function saveBusinessInfo() {
+  const data = getData();
+  data.business = {
+    name:    document.getElementById('biz-name').value.trim(),
+    owner:   document.getElementById('biz-owner').value.trim(),
+    phone:   document.getElementById('biz-phone').value.trim(),
+    email:   document.getElementById('biz-email').value.trim(),
+    address: document.getElementById('biz-address').value.trim(),
+    ffl:     document.getElementById('biz-ffl').value.trim(),
+    about:   document.getElementById('biz-about').value.trim(),
+  };
+  addActivity('Business info updated');
+  saveData(data);
+  showToast('Business info saved!');
+}
+
+// ═══════════════════════════════════════════════════════════
+// HOURS
+// ═══════════════════════════════════════════════════════════
+const DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+
+function loadHoursTable() {
+  const hours = getData().hours || {};
+  const table = document.getElementById('hours-table');
+  table.innerHTML = DAYS.map(day => `
+    <tr>
+      <td>${day}</td>
+      <td><input type="text" id="hr-${day}" value="${hours[day] || ''}" placeholder="e.g. 9:00 AM - 6:00 PM or Closed"></td>
+    </tr>
+  `).join('');
+}
+
+function saveHours() {
+  const data  = getData();
+  data.hours  = {};
+  DAYS.forEach(day => {
+    data.hours[day] = document.getElementById('hr-' + day).value.trim();
+  });
+  addActivity('Business hours updated');
+  saveData(data);
+  showToast('Hours saved!');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SOCIALS
+// ═══════════════════════════════════════════════════════════
+function loadSocialsForm() {
+  const s = getData().socials || {};
+  document.getElementById('soc-fb').value = s.fb || '';
+  document.getElementById('soc-ig').value = s.ig || '';
+  document.getElementById('soc-yt').value = s.yt || '';
+  document.getElementById('soc-tw').value = s.tw || '';
+}
+
+function saveSocials() {
+  const data = getData();
+  data.socials = {
+    fb: document.getElementById('soc-fb').value.trim(),
+    ig: document.getElementById('soc-ig').value.trim(),
+    yt: document.getElementById('soc-yt').value.trim(),
+    tw: document.getElementById('soc-tw').value.trim(),
+  };
+  addActivity('Social links updated');
+  saveData(data);
+  showToast('Social links saved!');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════════════
+function loadSettingsForm() {
+  const s = getData().settings || {};
+  const accent = normalizeAccentColor(s.color);
+  document.getElementById('set-title').value   = s.title   || '';
+  document.getElementById('set-tagline').value = s.tagline || '';
+  document.getElementById('set-color').value   = accent;
+  document.getElementById('color-hex').textContent = accent;
+}
+
+function previewColor(val) {
+  document.getElementById('color-hex').textContent = val;
+  document.documentElement.style.setProperty('--accent', val);
+}
+
+async function saveSettings() {
+  const data = getData();
+  const newPass = document.getElementById('set-pass').value;
+
+  data.settings = {
+    title:   document.getElementById('set-title').value.trim(),
+    tagline: document.getElementById('set-tagline').value.trim(),
+    color:   normalizeAccentColor(document.getElementById('set-color').value),
+  };
+
+  if (newPass) {
+    data.auth.passHash = await hashPassword(newPass);
+    delete data.auth.pass;
+    document.getElementById('set-pass').value = '';
+    addActivity('Admin password changed');
+  }
+
+  addActivity('Site settings updated');
+  saveData(data);
+  showToast('Settings saved!');
+}
+
+function clearAllData() {
+  if (!confirm('This will DELETE all your site data. Are you absolutely sure?')) return;
+  if (!confirm('Last chance — this cannot be undone. Continue?')) return;
+  localStorage.removeItem(STORE_KEY);
+  showToast('All data cleared. Reloading...', 'error');
+  setTimeout(() => location.reload(), 1500);
+}
+</script>
+</body>
+</html>

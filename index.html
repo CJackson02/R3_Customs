@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="R3 Customs LLC — Licensed FFL 01 dealer offering gunsmithing, firearm sales, repairs, restorations, and FFL transfers serving East Texas.">
+  <meta name="keywords" content="gunsmith, FFL dealer, firearm sales, gun repairs, gun restoration, FFL transfers, East Texas, R3 Customs">
+  <meta name="author" content="R3 Customs LLC">
+  <meta property="og:title" content="R3 Customs LLC — East Texas FFL Dealer & Gunsmith">
+  <meta property="og:description" content="Licensed FFL 01 dealer offering gunsmithing, firearm sales, repairs, and FFL transfers in East Texas.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.r3customsllc.com">
+  <title id="site-title">R3 Customs LLC — East Texas FFL Dealer & Gunsmith</title>
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    /* Announcement Banner */
+    #announcement-bar {
+      display: none;
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 0.65rem 3rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      min-height: 36px;
+    }
+    #announcement-bar a { color: #fff; text-decoration: underline; }
+    #announcement-bar.visible { display: block; }
+    body.has-announcement nav { top: 36px; }
+    body.has-announcement .hero { padding-top: calc(68px + 36px); }
+    body.has-announcement .page-header { padding-top: calc(68px + 36px); }
+
+    /* Dynamic inventory/repair empty states */
+    .dynamic-empty {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 3rem;
+      color: var(--gray);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px dashed #bbb;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR - populated by admin -->
+<div id="announcement-bar"></div>
+
+<!-- ══ NAV ══════════════════════════════════════════════════ -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <img src="img\R3_customs_logo.jpg" alt="R3 Customs LLC" style="height:44px;width:auto;object-fit:contain;">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" data-page="home"      onclick="showPage('home')">Home</a></li>
+    <li><a href="#" data-page="inventory" onclick="showPage('inventory')">Inventory</a></li>
+    <li><a href="#" data-page="repairs"   onclick="showPage('repairs')">Our Work</a></li>
+    <li><a href="#" data-page="services"  onclick="showPage('services')">Services</a></li>
+    <li><a href="#" data-page="about"     onclick="showPage('about')">About</a></li>
+    <li><a href="#" data-page="contact"   onclick="showPage('contact')" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="nav-mobile-btn" id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="showPage('home');closeMobileMenu()">Home</a>
+  <a href="#" onclick="showPage('inventory');closeMobileMenu()">Inventory</a>
+  <a href="#" onclick="showPage('repairs');closeMobileMenu()">Our Work</a>
+  <a href="#" onclick="showPage('services');closeMobileMenu()">Services</a>
+  <a href="#" onclick="showPage('about');closeMobileMenu()">About</a>
+  <a href="#" onclick="showPage('contact');closeMobileMenu()" class="nav-cta-mobile">Contact Us</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">FFL Licensed · Kilgore, East Texas</div>
+      <h1>R3 <span>CUSTOMS</span><br>LLC</h1>
+      <p style="font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem">Gunsmithing &amp; Firearms · Kilgore TX</p>
+      <p class="hero-sub" id="home-tagline">Gunsmithing, firearm sales, and FFL transfers serving East Texas. Stop by, browse our inventory, or bring us your build.</p>
+      <div class="hero-badges">
+        <div class="badge accent">01 FFL Dealer</div>
+        <div class="badge">Gunsmithing</div>
+        <div class="badge">FFL Transfers</div>
+        <div class="badge">Repairs & Restorations</div>
+      </div>
+      <div class="hero-ctas">
+        <a href="#" class="btn-primary" onclick="showPage('inventory')">Browse Inventory</a>
+        <a href="#" class="btn-outline" onclick="showPage('contact')">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-stats" style="display:flex;gap:2rem;flex-wrap:wrap">
+      <div class="stat">
+        <div class="stat-num">01</div>
+        <div class="stat-label">FFL License</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">FFL</div>
+        <div class="stat-label">Transfers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">TX</div>
+        <div class="stat-label">East Texas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES STRIP -->
+  <div class="services-strip">
+    <div class="strip-item">Firearm Sales</div>
+    <div class="strip-item">Gunsmithing</div>
+    <div class="strip-item">FFL Transfers</div>
+    <div class="strip-item">Repairs & Restorations</div>
+    <div class="strip-item">Cleaning</div>
+    <div class="strip-item">Optics Mounting</div>
+  </div>
+
+  <!-- FEATURED INVENTORY — dynamic -->
+  <section>
+    <div class="section-header">
+      <div>
+        <div class="section-label">Current Inventory</div>
+        <h2>Available <span>Firearms</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <a href="#" class="btn-outline" onclick="showPage('inventory')">View All</a>
+    </div>
+    <div class="inventory-grid" id="home-inventory-grid">
+      <div class="dynamic-empty">Loading inventory...</div>
+    </div>
+  </section>
+
+  <div class="full-divider"></div>
+
+  <!-- SERVICES PREVIEW — dynamic -->
+  <section>
+    <div class="section-header">
+      <div>
+        <div class="section-label">What We Do</div>
+        <h2>Our <span>Services</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <a href="#" class="btn-outline" onclick="showPage('services')">All Services</a>
+    </div>
+    <div class="services-grid" id="home-services-grid">
+      <div class="dynamic-empty">Loading services...</div>
+    </div>
+  </section>
+
+  <div class="full-divider"></div>
+
+  <!-- RECENT WORK — dynamic -->
+  <div class="band">
+    <div class="band-inner">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Craftsmanship</div>
+          <h2>Recent <span>Work</span></h2>
+          <div class="section-divider"></div>
+        </div>
+        <a href="#" class="btn-outline" onclick="showPage('repairs')">View All Work</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:1.5rem" id="home-repairs-grid">
+        <div class="dynamic-empty">Loading recent work...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="section-header">
+      <div>
+        <div class="section-label">Customer Reviews</div>
+        <h2>What People <span>Say</span></h2>
+        <div class="section-divider"></div>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <p class="testimonial-text">"Brought in my grandfather's rifle — it was in rough shape. Mickie was upfront about everything, communicated throughout the whole process, and the result was incredible."</p>
+        <div class="testimonial-author">— J. Williams, Longview TX</div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">"Best FFL transfer prices in the area. Fast, no hassle, professional. Will be bringing all my transfers here from now on."</p>
+        <div class="testimonial-author">— M. Davis, Tyler TX</div>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">"Checked Facebook, saw they had exactly what I was looking for. Came in the same day and walked out happy. Straightforward and honest."</p>
+        <div class="testimonial-author">— R. Thompson, Marshall TX</div>
+      </div>
+    </div>
+  </section>
+
+  <div style="padding:0 3rem 4rem;max-width:1300px;margin:0 auto">
+    <div class="disclaimer">
+      <strong>Important Notice:</strong> R3 Customs LLC is a federally licensed firearms dealer (FFL 01 — License No. 5-75-183-01-8K-42588). All firearm sales are conducted in person at our licensed premises in full compliance with all applicable federal, state, and local laws. No firearm transactions, payments, or reservations are conducted online or via this website.
+      <br><br>
+      <strong>Age Requirements:</strong> Purchasers must be at least 21 years of age to purchase a handgun or handgun ammunition. Purchasers must be at least 18 years of age to purchase a long gun (rifle or shotgun) or long gun ammunition. Valid government-issued photo ID is required for all purchases.
+      <br><br>
+      <strong>Background Checks:</strong> All purchasers are required to complete ATF Form 4473 (Firearms Transaction Record) and pass a National Instant Criminal Background Check System (NICS) background check prior to the transfer of any firearm. R3 Customs LLC reserves the right to refuse any sale.
+      <br><br>
+      <strong>Prohibited Persons:</strong> Federal law prohibits the sale or transfer of firearms to any person who is: under the required minimum age; a convicted felon; under indictment for a felony; a fugitive from justice; an unlawful user of or addicted to any controlled substance; adjudicated as a mental defective or committed to a mental institution; an illegal alien; dishonorably discharged from the military; subject to certain domestic violence restraining orders; or convicted of a misdemeanor crime of domestic violence. This is not an exhaustive list — see ATF Form 4473 for full eligibility requirements.
+    </div>
+  </div>
+
+  <!-- BADGE BAR -->
+  <div class="badge-bar">
+    <div class="license-badge"><div class="lb-top">FEDERAL FIREARMS</div><div class="lb-main">FFL 01</div><div class="lb-sub">Licensed Dealer</div></div>
+    <div class="license-badge"><div class="lb-top">FFL</div><div class="lb-main">NFA</div><div class="lb-sub">Transfers</div></div>
+    <div class="license-badge"><div class="lb-top">BUREAU OF</div><div class="lb-main">ATF</div><div class="lb-sub">Compliant</div></div>
+    <div class="license-badge"><div class="lb-top">TEXAS STATE</div><div class="lb-main">TSRA</div><div class="lb-sub">Member</div></div>
+    <div class="license-badge"><div class="lb-top">NATIONAL RIFLE</div><div class="lb-main">NRA</div><div class="lb-sub">Affiliated</div></div>
+    <div class="license-badge"><div class="lb-top">NICS</div><div class="lb-main">BGC</div><div class="lb-sub">Background Checks</div></div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="data:image/png;base64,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" alt="R3 Customs LLC" style="height:44px;width:auto;object-fit:contain;">
+        <p id="footer-about">Gunsmithing, firearm sales, and FFL transfers serving East Texas.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul>
+          <li onclick="showPage('home')">Home</li>
+          <li onclick="showPage('inventory')">Inventory</li>
+          <li onclick="showPage('repairs')">Our Work</li>
+          <li onclick="showPage('services')">Services</li>
+          <li onclick="showPage('about')">About</li>
+          <li onclick="showPage('contact')">Contact</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li id="footer-phone">(903) 522-3992</li>
+          <li id="footer-email">mickie.ray@r3customsllc.com</li>
+          <li id="footer-address">266 King Ranch Rd, Kilgore TX 75662</li>
+          <li id="footer-fb-link">Follow us on Facebook</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 R3 Customs LLC — Kilgore, TX | Licensed FFL Dealer | FFL# 5-75-183-01-8K-42588</p>
+      <div class="social-links" id="footer-socials"></div>
+    </div>
+    <p style="text-align:center;font-size:0.75rem;color:var(--gray);padding:1rem 0 0">
+      Site built by <a href="https://sentinelcybersolution.com" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">Sentinel Cyber Solution</a>
+    </p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     INVENTORY PAGE
+══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-inventory">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="section-label">R3 Customs LLC</div>
+      <div class="page-title">Firearm <span style="color:var(--accent)">Inventory</span></div>
+      <p class="page-subtitle">Browse available firearms. All sales conducted in person. Contact us for pricing and availability.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="available">Available</button>
+      <button class="filter-btn" data-filter="handguns">Handguns</button>
+      <button class="filter-btn" data-filter="rifles">Rifles</button>
+      <button class="filter-btn" data-filter="shotguns">Shotguns</button>
+      <button class="filter-btn" data-filter="sale">On Sale</button>
+    </div>
+    <div class="inventory-grid" id="inv-page-grid">
+      <div class="dynamic-empty">Loading inventory...</div>
+    </div>
+    <div class="disclaimer" style="margin-top:3rem">
+      <strong>Disclaimer:</strong> All firearm purchases are conducted in person at our licensed premises (FFL# 5-75-183-01-8K-42588) in full compliance with all applicable federal, state, and local laws.
+      <br><br>
+      <strong>Age Requirements:</strong> Minimum age 21 for handguns and handgun ammunition. Minimum age 18 for long guns (rifles and shotguns) and long gun ammunition. Valid government-issued photo ID required for all purchases.
+      <br><br>
+      <strong>Required Documentation:</strong> All buyers must complete ATF Form 4473 (Firearms Transaction Record) and pass a NICS background check prior to transfer. R3 Customs LLC reserves the right to refuse any sale at our sole discretion.
+      <br><br>
+      <strong>Prohibited Persons:</strong> Federal law prohibits firearm sales to convicted felons, persons under indictment, fugitives from justice, unlawful drug users, persons adjudicated as mentally defective, illegal aliens, dishonorably discharged military members, persons subject to qualifying domestic violence restraining orders, and persons convicted of qualifying misdemeanor domestic violence offenses. See ATF Form 4473 for complete eligibility requirements.
+      <br><br>
+      Prices and availability are subject to change without notice. Images are for display purposes only.
+    </div>
+  </section>
+
+  <div class="badge-bar">
+    <div class="license-badge"><div class="lb-top">FEDERAL FIREARMS</div><div class="lb-main">FFL 01</div><div class="lb-sub">Licensed Dealer</div></div>
+    <div class="license-badge"><div class="lb-top">FFL</div><div class="lb-main">NFA</div><div class="lb-sub">Transfers</div></div>
+    <div class="license-badge"><div class="lb-top">BUREAU OF</div><div class="lb-main">ATF</div><div class="lb-sub">Compliant</div></div>
+    <div class="license-badge"><div class="lb-top">TEXAS STATE</div><div class="lb-main">TSRA</div><div class="lb-sub">Member</div></div>
+    <div class="license-badge"><div class="lb-top">NATIONAL RIFLE</div><div class="lb-main">NRA</div><div class="lb-sub">Affiliated</div></div>
+    <div class="license-badge"><div class="lb-top">NICS</div><div class="lb-main">BGC</div><div class="lb-sub">Background Checks</div></div>
+  </div>
+  <footer style="background:#F0F1EC">
+    <div class="footer-bottom" style="max-width:1300px;margin:0 auto">
+      <p>© 2025 R3 Customs LLC — Kilgore, TX | Licensed FFL Dealer | FFL# 5-75-183-01-8K-42588</p>
+    </div>
+    <p style="text-align:center;font-size:0.7rem;color:var(--gray);padding:0.75rem 1rem 0;line-height:1.7;max-width:900px;margin:0 auto">
+      FFL# 5-75-183-01-8K-42588 · Licensed ATF Type 01 Dealer · All sales in person only · Age 21+ handguns · Age 18+ long guns · ATF Form 4473 &amp; NICS required · No online transactions
+    </p>
+    <p style="text-align:center;font-size:0.75rem;color:var(--gray);padding:0.5rem 0 0">Site built by <a href="https://sentinelcybersolution.com" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">Sentinel Cyber Solution</a></p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     OUR WORK PAGE
+══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-repairs">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="section-label">Craftsmanship</div>
+      <div class="page-title">Our <span style="color:var(--accent)">Work</span></div>
+      <p class="page-subtitle">Before and after showcases of repairs, restorations, and custom work done at R3 Customs LLC.</p>
+    </div>
+  </div>
+  <section>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:2rem" id="repairs-page-grid">
+      <div class="dynamic-empty">Loading work showcase...</div>
+    </div>
+    <div style="margin-top:3rem;text-align:center">
+      <p style="color:var(--gray);font-size:0.9rem;margin-bottom:1.5rem">Have a firearm that needs work? Get in touch and we'll take a look.</p>
+      <a href="#" class="btn-primary" onclick="showPage('contact')">Contact Us</a>
+    </div>
+  </section>
+  <div class="badge-bar">
+    <div class="license-badge"><div class="lb-top">FEDERAL FIREARMS</div><div class="lb-main">FFL 01</div><div class="lb-sub">Licensed Dealer</div></div>
+    <div class="license-badge"><div class="lb-top">FFL</div><div class="lb-main">NFA</div><div class="lb-sub">Transfers</div></div>
+    <div class="license-badge"><div class="lb-top">BUREAU OF</div><div class="lb-main">ATF</div><div class="lb-sub">Compliant</div></div>
+    <div class="license-badge"><div class="lb-top">TEXAS STATE</div><div class="lb-main">TSRA</div><div class="lb-sub">Member</div></div>
+    <div class="license-badge"><div class="lb-top">NATIONAL RIFLE</div><div class="lb-main">NRA</div><div class="lb-sub">Affiliated</div></div>
+    <div class="license-badge"><div class="lb-top">NICS</div><div class="lb-main">BGC</div><div class="lb-sub">Background Checks</div></div>
+  </div>
+  <footer style="background:#F0F1EC">
+    <div class="footer-bottom" style="max-width:1300px;margin:0 auto">
+      <p>© 2025 R3 Customs LLC — Kilgore, TX | Licensed FFL Dealer | FFL# 5-75-183-01-8K-42588</p>
+    </div>
+    <p style="text-align:center;font-size:0.7rem;color:var(--gray);padding:0.75rem 1rem 0;line-height:1.7;max-width:900px;margin:0 auto">
+      FFL# 5-75-183-01-8K-42588 · Licensed ATF Type 01 Dealer · All sales in person only · Age 21+ handguns · Age 18+ long guns · ATF Form 4473 &amp; NICS required · No online transactions
+    </p>
+    <p style="text-align:center;font-size:0.75rem;color:var(--gray);padding:0.5rem 0 0">Site built by <a href="https://sentinelcybersolution.com" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">Sentinel Cyber Solution</a></p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SERVICES PAGE
+══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-services">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="section-label">What We Offer</div>
+      <div class="page-title">Our <span style="color:var(--accent)">Services</span></div>
+      <p class="page-subtitle">Full-service gunsmithing and FFL dealer serving East Texas.</p>
+    </div>
+  </div>
+  <section>
+    <div class="services-grid" id="services-page-grid">
+      <div class="dynamic-empty">Loading services...</div>
+    </div>
+    <div style="margin-top:4rem;text-align:center">
+      <div class="section-label" style="text-align:center">Ready to get started?</div>
+      <h2 style="margin-bottom:1.5rem">Bring It <span>In</span></h2>
+      <a href="#" class="btn-primary" onclick="showPage('contact')">Contact Us</a>
+    </div>
+  </section>
+  <div class="badge-bar">
+    <div class="license-badge"><div class="lb-top">FEDERAL FIREARMS</div><div class="lb-main">FFL 01</div><div class="lb-sub">Licensed Dealer</div></div>
+    <div class="license-badge"><div class="lb-top">FFL</div><div class="lb-main">NFA</div><div class="lb-sub">Transfers</div></div>
+    <div class="license-badge"><div class="lb-top">BUREAU OF</div><div class="lb-main">ATF</div><div class="lb-sub">Compliant</div></div>
+    <div class="license-badge"><div class="lb-top">TEXAS STATE</div><div class="lb-main">TSRA</div><div class="lb-sub">Member</div></div>
+    <div class="license-badge"><div class="lb-top">NATIONAL RIFLE</div><div class="lb-main">NRA</div><div class="lb-sub">Affiliated</div></div>
+    <div class="license-badge"><div class="lb-top">NICS</div><div class="lb-main">BGC</div><div class="lb-sub">Background Checks</div></div>
+  </div>
+  <footer style="background:#F0F1EC">
+    <div class="footer-bottom" style="max-width:1300px;margin:0 auto">
+      <p>© 2025 R3 Customs LLC — Kilgore, TX | Licensed FFL Dealer | FFL# 5-75-183-01-8K-42588</p>
+    </div>
+    <p style="text-align:center;font-size:0.7rem;color:var(--gray);padding:0.75rem 1rem 0;line-height:1.7;max-width:900px;margin:0 auto">
+      FFL# 5-75-183-01-8K-42588 · Licensed ATF Type 01 Dealer · All sales in person only · Age 21+ handguns · Age 18+ long guns · ATF Form 4473 &amp; NICS required · No online transactions
+    </p>
+    <p style="text-align:center;font-size:0.75rem;color:var(--gray);padding:0.5rem 0 0">Site built by <a href="https://sentinelcybersolution.com" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">Sentinel Cyber Solution</a></p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="section-label">Who We Are</div>
+      <div class="page-title">About <span style="color:var(--accent)">R3 Customs</span></div>
+    </div>
+  </div>
+  <section>
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <div class="about-img-placeholder" style="background:linear-gradient(135deg,#F0F1EC,#E5E2D8);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;color:#6F6B62;font-size:1rem;letter-spacing:0.1em;aspect-ratio:4/5">[ OWNER PHOTO ]</div>
+        <div class="about-img-accent"></div>
+        <div class="about-credential">
+          <span class="credential-num">01</span>
+          <span class="credential-label">FFL License</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <div class="section-label" id="about-owner-label">Mickie Ray — Owner</div>
+        <h2>Built on <span>Integrity</span></h2>
+        <div class="section-divider"></div>
+        <p id="about-text-1"><strong>R3 Customs LLC</strong> was founded on a simple principle — treat every firearm like it matters, because it does. Whether it's a family heirloom that needs restoring or a new addition to your collection, every gun that comes through our door gets the same level of care and attention.</p>
+        <p>We are a federally licensed firearms dealer and gunsmith serving East Texas. No hard sells, no attitude, just honest work at fair prices.</p>
+        <p>Follow us on Facebook for the latest inventory updates, sales, and work showcases.</p>
+        <div class="credentials-row">
+          <div class="cred-item">
+            <div class="cred-title">License</div>
+            <div class="cred-val">FFL 01 Dealer</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">Location</div>
+            <div class="cred-val" id="about-location">Kilgore, TX</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">Phone</div>
+            <div class="cred-val" id="about-phone">(903) 522-3992</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">FFL Number</div>
+            <div class="cred-val" style="font-size:0.85rem">5-75-183-01-8K-42588</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-title">FFL Expires</div>
+            <div class="cred-val">October 2028</div>
+          </div>
+        </div>
+        <a href="#" class="btn-primary" onclick="showPage('contact')">Get In Touch</a>
+      </div>
+    </div>
+  </section>
+  <div class="badge-bar">
+    <div class="license-badge"><div class="lb-top">FEDERAL FIREARMS</div><div class="lb-main">FFL 01</div><div class="lb-sub">Licensed Dealer</div></div>
+    <div class="license-badge"><div class="lb-top">FFL</div><div class="lb-main">NFA</div><div class="lb-sub">Transfers</div></div>
+    <div class="license-badge"><div class="lb-top">BUREAU OF</div><div class="lb-main">ATF</div><div class="lb-sub">Compliant</div></div>
+    <div class="license-badge"><div class="lb-top">TEXAS STATE</div><div class="lb-main">TSRA</div><div class="lb-sub">Member</div></div>
+    <div class="license-badge"><div class="lb-top">NATIONAL RIFLE</div><div class="lb-main">NRA</div><div class="lb-sub">Affiliated</div></div>
+    <div class="license-badge"><div class="lb-top">NICS</div><div class="lb-main">BGC</div><div class="lb-sub">Background Checks</div></div>
+  </div>
+  <footer style="background:#F0F1EC">
+    <div class="footer-bottom" style="max-width:1300px;margin:0 auto">
+      <p>© 2025 R3 Customs LLC — Kilgore, TX | Licensed FFL Dealer | FFL# 5-75-183-01-8K-42588</p>
+    </div>
+    <p style="text-align:center;font-size:0.7rem;color:var(--gray);padding:0.75rem 1rem 0;line-height:1.7;max-width:900px;margin:0 auto">
+      FFL# 5-75-183-01-8K-42588 · Licensed ATF Type 01 Dealer · All sales in person only · Age 21+ handguns · Age 18+ long guns · ATF Form 4473 &amp; NICS required · No online transactions
+    </p>
+    <p style="text-align:center;font-size:0.75rem;color:var(--gray);padding:0.5rem 0 0">Site built by <a href="https://sentinelcybersolution.com" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">Sentinel Cyber Solution</a></p>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <!-- HERO HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="section-label">Get In Touch</div>
+      <div class="page-title">Contact <span style="color:var(--accent)">Us</span></div>
+      <p class="page-subtitle">Reach out by phone or email — we respond fast.</p>
+    </div>
+  </div>
+
+  <!-- TOP CTA STRIP -->
+  <div style="background:var(--accent);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap">
+    <a id="contact-phone-cta" href="tel:9035223992" style="font-family:'Oswald',sans-serif;font-size:1.5rem;letter-spacing:0.1em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:0.6rem">
+      <span style="font-size:1.2rem">📞</span>(903) 522-3992
+    </a>
+    <div style="width:1px;height:30px;background:rgba(255,255,255,0.28)"></div>
+    <a id="contact-email-cta" href="mailto:mickie.ray@r3customsllc.com" style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:0.08em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:0.6rem">
+      <span style="font-size:1.2rem">✉️</span>mickie.ray@r3customsllc.com
+    </a>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <section>
+
+    <!-- TOP ROW — Phone + Email large cards -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;margin-bottom:1.5rem">
+
+      <div style="background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;padding:2.5rem">
+        <div style="position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--accent)"></div>
+        <div style="font-family:'Oswald',sans-serif;font-size:4rem;color:var(--accent);opacity:0.06;position:absolute;bottom:-1rem;right:1rem;line-height:1;pointer-events:none">CALL</div>
+        <div class="section-label">Phone</div>
+        <a id="contact-phone" href="tel:9035223992"
+           style="font-family:'Oswald',sans-serif;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:0.06em;color:var(--white);text-decoration:none;display:block;margin:0.75rem 0 0.5rem;transition:color 0.2s"
+           onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--white)'">(903) 522-3992</a>
+        <p style="font-size:0.88rem;color:var(--gray);line-height:1.7;margin-bottom:1.5rem">Call or text us directly. Best way to reach us — we pick up.</p>
+        <a href="tel:9035223992" class="btn-primary btn-sm" style="display:inline-block;text-decoration:none">Call Now</a>
+      </div>
+
+      <div style="background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden;padding:2.5rem">
+        <div style="position:absolute;top:0;left:0;bottom:0;width:4px;background:var(--accent)"></div>
+        <div style="font-family:'Oswald',sans-serif;font-size:4rem;color:var(--accent);opacity:0.06;position:absolute;bottom:-1rem;right:1rem;line-height:1;pointer-events:none">MAIL</div>
+        <div class="section-label">Email</div>
+        <a id="contact-email" href="mailto:mickie.ray@r3customsllc.com"
+           style="font-family:'Barlow Condensed',sans-serif;font-size:clamp(0.95rem,2.5vw,1.2rem);font-weight:600;letter-spacing:0.04em;color:var(--white);text-decoration:none;display:block;margin:0.75rem 0 0.5rem;word-break:break-all;transition:color 0.2s"
+           onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--white)'">mickie.ray@r3customsllc.com</a>
+        <p style="font-size:0.88rem;color:var(--gray);line-height:1.7;margin-bottom:1.5rem">Send us an email and we will get back to you as soon as possible.</p>
+        <a href="mailto:mickie.ray@r3customsllc.com" class="btn-outline btn-sm" style="display:inline-block;text-decoration:none">Send Email</a>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM ROW — Location, Hours, Social, FFL Notice -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem">
+
+      <!-- Location -->
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);padding:2rem">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;line-height:1">📍</div>
+        <div class="section-label">Location</div>
+        <div id="contact-address" style="font-family:'Oswald',sans-serif;font-size:1.6rem;letter-spacing:0.06em;color:var(--white);margin:0.5rem 0">East Texas</div>
+        <p style="font-size:0.83rem;color:var(--gray);line-height:1.6">All sales and transfers are completed in person at our location.</p>
+      </div>
+
+      <!-- Hours -->
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);padding:2rem">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;line-height:1">🕐</div>
+        <div class="section-label">Business Hours</div>
+        <div id="contact-hours" style="font-size:0.83rem;color:var(--light);line-height:1.9;margin-top:0.5rem"></div>
+      </div>
+
+      <!-- Social -->
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);padding:2rem">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;line-height:1">📲</div>
+        <div class="section-label">Follow Us</div>
+        <p style="font-size:0.83rem;color:var(--gray);line-height:1.6;margin:0.5rem 0 1rem">Follow us on Facebook for the latest inventory, sales, and repair showcases.</p>
+        <div id="contact-socials-links"></div>
+      </div>
+
+      <!-- FFL Notice -->
+      <div style="background:#F3F1EA;border:1px solid #D8D6CC;border-top:3px solid var(--accent);padding:2rem">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;line-height:1">🔒</div>
+        <div class="section-label">FFL Notice</div>
+        <p style="font-size:0.83rem;color:var(--light);line-height:1.8;margin-top:0.5rem">All firearm sales and FFL transfers are conducted in person only. Valid government-issued ID and successful NICS background check required for all purchases. No online transactions accepted.</p>
+      </div>
+
+      <!-- TX Reciprocity -->
+      <div style="background:var(--card);border:1px solid var(--border);border-top:3px solid var(--accent);padding:2rem">
+        <div style="font-size:1.8rem;margin-bottom:0.75rem;line-height:1">🗺️</div>
+        <div class="section-label">Texas Reciprocity</div>
+        <p style="font-size:0.83rem;color:var(--gray);line-height:1.6;margin:0.5rem 0 1.25rem">Check the most up-to-date Texas LTC reciprocity map — see which states honor your Texas License to Carry and which Texas honors in return.</p>
+        <a href="https://www.usconcealedcarry.com/resources/ccw_reciprocity_map/tx-gun-laws/"
+           target="_blank"
+           rel="noopener noreferrer"
+           style="display:inline-flex;align-items:center;gap:0.5rem;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fff;background:var(--accent);padding:0.55rem 1.1rem;text-decoration:none;transition:background 0.2s"
+           onmouseover="this.style.background='#96601F'"
+           onmouseout="this.style.background='var(--accent)'">
+          View Reciprocity Map ↗
+        </a>
+        <p style="font-size:0.72rem;color:var(--gray);margin-top:0.85rem;line-height:1.5">Powered by USCCA — updated regularly. Always verify with official state sources before carrying.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- BADGE BAR -->
+  <div class="badge-bar">
+    <div class="license-badge"><div class="lb-top">FEDERAL FIREARMS</div><div class="lb-main">FFL 01</div><div class="lb-sub">Licensed Dealer</div></div>
+    <div class="license-badge"><div class="lb-top">FFL</div><div class="lb-main">NFA</div><div class="lb-sub">Transfers</div></div>
+    <div class="license-badge"><div class="lb-top">BUREAU OF</div><div class="lb-main">ATF</div><div class="lb-sub">Compliant</div></div>
+    <div class="license-badge"><div class="lb-top">TEXAS STATE</div><div class="lb-main">TSRA</div><div class="lb-sub">Member</div></div>
+    <div class="license-badge"><div class="lb-top">NATIONAL RIFLE</div><div class="lb-main">NRA</div><div class="lb-sub">Affiliated</div></div>
+    <div class="license-badge"><div class="lb-top">NICS</div><div class="lb-main">BGC</div><div class="lb-sub">Background Checks</div></div>
+  </div>
+
+  <footer style="background:#F0F1EC">
+    <div class="footer-bottom" style="max-width:1300px;margin:0 auto">
+      <p>© 2025 R3 Customs LLC — Kilgore, TX | Licensed FFL Dealer | FFL# 5-75-183-01-8K-42588</p>
+      <div class="social-links" id="contact-footer-socials"></div>
+    </div>
+    <p style="text-align:center;font-size:0.7rem;color:var(--gray);padding:0.75rem 1rem 0;line-height:1.7;max-width:900px;margin:0 auto">
+      FFL# 5-75-183-01-8K-42588 · Licensed ATF Type 01 Dealer · All sales in person only · Age 21+ handguns · Age 18+ long guns · ATF Form 4473 &amp; NICS required · No online transactions
+    </p>
+    <p style="text-align:center;font-size:0.75rem;color:var(--gray);padding:0.5rem 0 0">Site built by <a href="https://sentinelcybersolution.com" target="_blank" style="color:var(--accent);text-decoration:none;font-weight:600">Sentinel Cyber Solution</a></p>
+  </footer>
+
+</div>
+
+<script>
+// ── PAGE NAVIGATION ───────────────────────────────────────
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMobileMenu();
+}
+
+// ── MOBILE MENU ───────────────────────────────────────────
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const btn  = document.getElementById('mobile-menu-btn');
+  if (!menu || !btn) return;
+  menu.classList.toggle('open');
+  const spans = btn.querySelectorAll('span');
+  if (menu.classList.contains('open')) {
+    spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+    spans[1].style.opacity   = '0';
+    spans[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+  } else {
+    spans[0].style.transform = '';
+    spans[1].style.opacity   = '';
+    spans[2].style.transform = '';
+  }
+}
+
+function closeMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  const btn  = document.getElementById('mobile-menu-btn');
+  if (!menu) return;
+  menu.classList.remove('open');
+  if (btn) {
+    const spans = btn.querySelectorAll('span');
+    spans[0].style.transform = '';
+    spans[1].style.opacity   = '';
+    spans[2].style.transform = '';
+  }
+}
+
+// Close menu on outside tap
+document.addEventListener('click', function(e) {
+  const menu = document.getElementById('mobile-menu');
+  const btn  = document.getElementById('mobile-menu-btn');
+  if (menu && menu.classList.contains('open')) {
+    if (!menu.contains(e.target) && btn && !btn.contains(e.target)) {
+      closeMobileMenu();
+    }
+  }
+});
+
+// ── INVENTORY FILTER ──────────────────────────────────────
+function filterInventory(category) {
+  document.querySelectorAll('#inv-page-grid .gun-card').forEach(card => {
+    const cat       = card.getAttribute('data-category') || '';
+    const available = card.getAttribute('data-available') === 'true';
+    const onSale    = card.getAttribute('data-sale') === 'true';
+    let show = false;
+    switch (category) {
+      case 'all':       show = true; break;
+      case 'available': show = available; break;
+      case 'sale':      show = onSale; break;
+      default:          show = cat === category; break;
+    }
+    card.style.display = show ? '' : 'none';
+  });
+}
+
+// ════════════════════════════════════════════════════════════
+// DATA BRIDGE — reads from admin panel localStorage
+// ════════════════════════════════════════════════════════════
+const STORE_KEY = 'r3customs_admin';
+const DEFAULT_ACCENT = '#B87333';
+const LEGACY_ACCENTS = ['#' + '22c55e', '#' + '16a34a', '#' + 'a0cfd3', '#' + '7ab8bd'];
+
+function deobfuscate(str) {
+  try {
+    return JSON.parse(decodeURIComponent(escape(atob(str))));
+  } catch(e) {
+    // Fallback for plain JSON (older data)
+    try { return JSON.parse(str); } catch(e2) { return null; }
+  }
+}
+
+function getAdminData() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    return deobfuscate(raw);
+  } catch(e) { return null; }
+}
+
+function normalizeAccentColor(color) {
+  if (!color) return DEFAULT_ACCENT;
+  const value = String(color).trim();
+  return LEGACY_ACCENTS.includes(value.toLowerCase()) ? DEFAULT_ACCENT : value;
+}
+
+// ── ANNOUNCEMENT ────────────────────────────────────────────
+function loadAnnouncement() {
+  const data = getAdminData();
+  const bar  = document.getElementById('announcement-bar');
+
+  // Always reset first
+  bar.classList.remove('visible');
+  document.body.classList.remove('has-announcement');
+
+  if (!data) return;
+  const ann = data.announcement;
+  if (!ann || !ann.active || !ann.text) return;
+
+  if (ann.link) {
+    bar.innerHTML = '<a href="' + ann.link + '" target="_blank" rel="noopener">' + ann.text + '</a>';
+  } else {
+    bar.textContent = ann.text;
+  }
+  bar.classList.add('visible');
+  document.body.classList.add('has-announcement');
+}
+
+// ── INVENTORY CARD HTML ──────────────────────────────────────
+function buildGunCard(item) {
+  const photoHTML = item.photo
+    ? `<img src="${item.photo}" alt="${item.name}" class="gun-img" onerror="this.style.display='none'">`
+    : `<div class="gun-img-placeholder">No Photo Yet</div>`;
+
+  const priceHTML = item.originalPrice
+    ? `<span class="original">${item.originalPrice}</span>${item.price}`
+    : item.price || 'Contact for Pricing';
+
+  const descHTML = (item.showDesc !== false && item.desc)
+    ? `<div class="gun-desc">${item.desc}</div>`
+    : '';
+
+  return `
+    <div class="gun-card ${item.available ? '' : 'unavailable'}"
+         data-category="${item.category}"
+         data-available="${item.available}"
+         data-sale="${item.sale}">
+      ${item.sale ? '<div class="sale-tag">SALE</div>' : ''}
+      ${photoHTML}
+      <div class="gun-body">
+        <div class="gun-status ${item.available ? 'available' : 'unavailable'}">
+          ${item.available ? 'Available' : 'Unavailable'}
+        </div>
+        <div class="gun-name">${item.name}</div>
+        ${descHTML}
+        <div class="gun-price">${priceHTML}</div>
+      </div>
+      ${item.caliber ? `<div class="gun-footer">${item.category.charAt(0).toUpperCase() + item.category.slice(1, -1)} · ${item.caliber}</div>` : ''}
+    </div>`;
+}
+
+// ── REPAIR CARD HTML ─────────────────────────────────────────
+function buildRepairCard(item) {
+  const beforeHTML = item.before
+    ? `<img src="${item.before}" alt="Before" class="ba-img" onerror="this.parentElement.innerHTML='BEFORE'">`
+    : `<div style="width:100%;height:220px;background:linear-gradient(135deg,#F0F1EC,#E5E2D8);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;color:#6F6B62;letter-spacing:0.1em">BEFORE PHOTO</div>`;
+
+  const afterHTML = item.after
+    ? `<img src="${item.after}" alt="After" class="ba-img" onerror="this.parentElement.innerHTML='AFTER'">`
+    : `<div style="width:100%;height:220px;background:linear-gradient(135deg,#E8E5DC,#D8D6CC);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;color:#B87333;letter-spacing:0.1em">AFTER PHOTO</div>`;
+
+  return `
+    <div class="repair-card">
+      <div class="ba-grid">
+        <div class="ba-side">${beforeHTML}<div class="ba-label before">Before</div></div>
+        <div class="ba-side">${afterHTML}<div class="ba-label after">After</div></div>
+        <div class="ba-divider"></div>
+      </div>
+      <div class="repair-info" style="position:relative">
+        <div class="repair-tag">${item.type || 'Repair'}</div>
+        <h3 style="margin-top:2.5rem">${item.title}</h3>
+        <p>${item.desc || ''}</p>
+      </div>
+    </div>`;
+}
+
+// ── SERVICE CARD HTML ────────────────────────────────────────
+function buildServiceCard(item) {
+  return `
+    <div class="service-card">
+      <div class="service-icon">${item.icon || '—'}</div>
+      <h3>${item.name}</h3>
+      <p>${item.desc || ''}</p>
+    </div>`;
+}
+
+// ── LOAD INVENTORY ───────────────────────────────────────────
+function loadInventory() {
+  const data = getAdminData();
+  const inventory = data ? data.inventory || [] : [];
+
+  // Home page — ONLY show items with featured toggle ON
+  const homeGrid = document.getElementById('home-inventory-grid');
+  const featured = inventory.filter(i => i.featured === true);
+
+  if (featured.length) {
+    homeGrid.innerHTML = featured.map(buildGunCard).join('');
+  } else {
+    homeGrid.innerHTML = '<div class="dynamic-empty">No featured inventory — check back soon!</div>';
+  }
+
+  // Inventory page — all items regardless of featured
+  const invGrid = document.getElementById('inv-page-grid');
+  if (inventory.length) {
+    invGrid.innerHTML = inventory.map(buildGunCard).join('');
+  } else {
+    invGrid.innerHTML = '<div class="dynamic-empty">No inventory listed yet — check back soon!</div>';
+  }
+}
+
+// ── LOAD REPAIRS ─────────────────────────────────────────────
+function loadRepairs() {
+  const data    = getAdminData();
+  const repairs = data ? data.repairs || [] : [];
+
+  // Home — featured only (max 2)
+  const homeGrid = document.getElementById('home-repairs-grid');
+  const featured = repairs.filter(r => r.featured).slice(0, 2);
+  const homeItems = featured.length ? featured : repairs.slice(0, 2);
+
+  if (homeItems.length) {
+    homeGrid.innerHTML = homeItems.map(buildRepairCard).join('');
+  } else {
+    homeGrid.innerHTML = '<div class="dynamic-empty">No work showcases yet — check back soon!</div>';
+  }
+
+  // Repairs page — all
+  const repGrid = document.getElementById('repairs-page-grid');
+  if (repairs.length) {
+    repGrid.innerHTML = repairs.map(buildRepairCard).join('');
+  } else {
+    repGrid.innerHTML = '<div class="dynamic-empty">No work showcases yet — check back soon!</div>';
+  }
+}
+
+// ── LOAD SERVICES ────────────────────────────────────────────
+function loadServices() {
+  const data     = getAdminData();
+  const services = data ? data.services || [] : [];
+
+  const html = services.length
+    ? services.map(buildServiceCard).join('')
+    : '<div class="dynamic-empty">No services listed yet.</div>';
+
+  document.getElementById('home-services-grid').innerHTML = html;
+  document.getElementById('services-page-grid').innerHTML = html;
+}
+
+// ── LOAD BUSINESS INFO ───────────────────────────────────────
+function loadBusinessInfo() {
+  const data = getAdminData();
+  if (!data) return;
+
+  const b = data.business || {};
+  const s = data.settings || {};
+  const h = data.hours    || {};
+  const soc = data.socials || {};
+
+  // Tagline
+  if (s.tagline) {
+    const el = document.getElementById('home-tagline');
+    if (el) el.textContent = s.tagline;
+  }
+
+  // Accent color
+  if (s.color) {
+    document.documentElement.style.setProperty('--accent', normalizeAccentColor(s.color));
+  }
+
+  // Footer
+  setText('footer-phone',   b.phone   || '(903) 522-3992');
+  setText('footer-email',   b.email   || 'mickie.ray@r3customsllc.com');
+  setText('footer-address', b.address || 'East Texas');
+
+  if (b.about) setText('footer-about', b.about);
+
+  // About page
+  setText('about-location', b.address || 'East Texas');
+  setText('about-phone',    b.phone   || '(903) 522-3992');
+  if (b.owner) setText('about-owner-label', `${b.owner} — Owner`);
+  if (b.about) setText('about-text-1', b.about);
+
+  // Contact page
+  const cPhone = document.getElementById('contact-phone');
+  if (cPhone && b.phone) {
+    cPhone.textContent = b.phone;
+    cPhone.href = 'tel:' + b.phone.replace(/\D/g, '');
+  }
+  const cEmail = document.getElementById('contact-email');
+  if (cEmail && b.email) {
+    cEmail.textContent = b.email;
+    cEmail.href = 'mailto:' + b.email;
+  }
+  setText('contact-address', b.address || 'East Texas');
+
+  // Hours on contact page
+  const hoursEl = document.getElementById('contact-hours');
+  if (hoursEl && Object.keys(h).length) {
+    hoursEl.innerHTML = Object.entries(h).map(([day, hrs]) =>
+      `<span style="color:var(--light)">${day}:</span> ${hrs || 'Closed'}<br>`
+    ).join('');
+  }
+
+  // Social links — footer
+  const footerSoc = document.getElementById('footer-socials');
+  if (footerSoc) {
+    const links = [];
+    if (soc.fb) links.push(`<a class="social-link" href="${soc.fb}" target="_blank" rel="noopener">FB</a>`);
+    if (soc.ig) links.push(`<a class="social-link" href="${soc.ig}" target="_blank" rel="noopener">IG</a>`);
+    if (soc.yt) links.push(`<a class="social-link" href="${soc.yt}" target="_blank" rel="noopener">YT</a>`);
+    if (soc.tw) links.push(`<a class="social-link" href="${soc.tw}" target="_blank" rel="noopener">TW</a>`);
+    footerSoc.innerHTML = links.join('') || '<a class="social-link" href="#" target="_blank">FB</a>';
+  }
+
+  // Social links — contact page
+  const contSoc = document.getElementById('contact-socials-links');
+  if (contSoc) {
+    const links = [];
+    if (soc.fb) links.push(`<a href="${soc.fb}" target="_blank" rel="noopener" style="color:var(--accent)">Facebook</a>`);
+    if (soc.ig) links.push(`<a href="${soc.ig}" target="_blank" rel="noopener" style="color:var(--accent)">Instagram</a>`);
+    if (soc.yt) links.push(`<a href="${soc.yt}" target="_blank" rel="noopener" style="color:var(--accent)">YouTube</a>`);
+    contSoc.innerHTML = links.join(' &nbsp;·&nbsp; ') || 'Follow us on Facebook';
+  }
+
+  // Footer FB link
+  const fbLink = document.getElementById('footer-fb-link');
+  if (fbLink && soc.fb) {
+    fbLink.innerHTML = `<a href="${soc.fb}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">Follow us on Facebook</a>`;
+  }
+}
+
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el && val) el.textContent = val;
+}
+
+// filterInventory already defined above
+
+// ── INIT ─────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  loadAnnouncement();
+  loadInventory();
+  loadRepairs();
+  loadServices();
+  loadBusinessInfo();
+
+  // Filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      filterInventory(this.getAttribute('data-filter') || 'all');
+    });
+  });
+
+  // Contact form
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) contactForm.addEventListener('submit', handleContactForm);
+
+  // Listen for storage changes (when admin is open in another tab)
+  window.addEventListener('storage', (e) => {
+    if (e.key === STORE_KEY) {
+      loadAnnouncement();
+      loadInventory();
+      loadRepairs();
+      loadServices();
+      loadBusinessInfo();
+    }
+  });
+});
+
+// ── EMAIL CONFIG ─────────────────────────────────────────────
+// Replace these with your EmailJS credentials after signing up at emailjs.com
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+
+// ── SPAM PROTECTION ──────────────────────────────────────────
+const SPAM_KEYWORDS = [
+  'viagra','casino','lottery','winner','prize','click here','free money',
+  'make money fast','work from home','bitcoin','crypto investment','onlyfans',
+  'adult','xxx','porn','cheap meds','prescription','buy now','limited offer',
+  'act now','congratulations you won','Nigerian','inheritance','wire transfer',
+  'loan offer','debt relief','seo services','backlinks','ranking guarantee',
+  'rolex','replica','counterfeit','hack','phish'
+];
+
+const RATE_LIMIT_KEY = 'r3_form_submissions';
+const MAX_SUBMISSIONS = 3;
+const RATE_WINDOW = 60 * 60 * 1000; // 1 hour
+
+function isFormRateLimited() {
+  try {
+    const raw = localStorage.getItem(RATE_LIMIT_KEY);
+    const data = raw ? JSON.parse(raw) : { count: 0, window_start: Date.now() };
+    const now = Date.now();
+    // Reset window if expired
+    if (now - data.window_start > RATE_WINDOW) {
+      localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify({ count: 0, window_start: now }));
+      return false;
+    }
+    return data.count >= MAX_SUBMISSIONS;
+  } catch(e) { return false; }
+}
+
+function recordFormSubmission() {
+  try {
+    const raw = localStorage.getItem(RATE_LIMIT_KEY);
+    const data = raw ? JSON.parse(raw) : { count: 0, window_start: Date.now() };
+    data.count = (data.count || 0) + 1;
+    localStorage.setItem(RATE_LIMIT_KEY, JSON.stringify(data));
+  } catch(e) {}
+}
+
+function containsSpam(text) {
+  const lower = text.toLowerCase();
+  return SPAM_KEYWORDS.some(kw => lower.includes(kw));
+}
+
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function showFormError(msg) {
+  const el = document.getElementById('form-error');
+  if (el) { el.textContent = msg; el.style.display = 'block'; }
+}
+
+function hideFormError() {
+  const el = document.getElementById('form-error');
+  if (el) el.style.display = 'none';
+}
+
+// Character counter
+const msgArea = document.getElementById('message');
+const charCount = document.getElementById('char-count');
+if (msgArea && charCount) {
+  msgArea.addEventListener('input', () => {
+    const len = msgArea.value.length;
+    charCount.textContent = len + ' / 1000';
+    charCount.style.color = len > 900 ? 'var(--red)' : 'var(--gray)';
+  });
+}
+
+// Form load time tracker (bots submit instantly)
+let formLoadTime = Date.now();
+
+async function handleContactForm(e) {
+  e.preventDefault();
+  hideFormError();
+
+  const btn = document.getElementById('contact-submit');
+  const firstName = document.getElementById('first-name').value.trim();
+  const lastName  = document.getElementById('last-name').value.trim();
+  const email     = document.getElementById('email').value.trim();
+  const phone     = document.getElementById('phone').value.trim();
+  const subject   = document.getElementById('subject').value;
+  const message   = document.getElementById('message').value.trim();
+
+  // ── CHECK 1: Honeypot ─────────────────────────────────────
+  const hpName  = document.getElementById('hp-name').value;
+  const hpEmail = document.getElementById('hp-email').value;
+  if (hpName || hpEmail) {
+    // Bot detected — silently pretend success
+    btn.textContent = 'Message Sent!';
+    btn.style.background = '#96601F';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+    return;
+  }
+
+  // ── CHECK 2: Submit too fast (bot behavior < 3 seconds) ───
+  if (Date.now() - formLoadTime < 3000) {
+    // Silently fail for bots
+    return;
+  }
+
+  // ── CHECK 3: Rate limiting ────────────────────────────────
+  if (isFormRateLimited()) {
+    showFormError('Too many messages sent. Please wait an hour before trying again.');
+    return;
+  }
+
+  // ── CHECK 4: Field validation ─────────────────────────────
+  if (!firstName || !lastName) {
+    showFormError('Please enter your full name.');
+    return;
+  }
+  if (!validateEmail(email)) {
+    showFormError('Please enter a valid email address.');
+    return;
+  }
+  if (!message || message.length < 10) {
+    showFormError('Please enter a message (at least 10 characters).');
+    return;
+  }
+
+  // ── CHECK 5: Spam keyword filtering ──────────────────────
+  const fullText = [firstName, lastName, email, message].join(' ');
+  if (containsSpam(fullText)) {
+    showFormError('Your message was flagged as spam. Please contact us directly by phone.');
+    return;
+  }
+
+  // ── ALL CHECKS PASSED — SEND EMAIL ────────────────────────
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  // Initialize EmailJS
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+  const templateParams = {
+    from_name:    firstName + ' ' + lastName,
+    from_email:   email,
+    phone:        phone || 'Not provided',
+    subject:      subject,
+    message:      message,
+    to_email:     'mickie.ray@r3customsllc.com',
+    reply_to:     email,
+  };
+
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+    recordFormSubmission();
+    btn.textContent = '✓ Message Sent!';
+    btn.style.background = '#96601F';
+    formLoadTime = Date.now(); // Reset timer
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.disabled = false;
+      e.target.reset();
+      if (charCount) charCount.textContent = '0 / 1000';
+      hideFormError();
+    }, 4000);
+  } catch(err) {
+    btn.textContent = 'Send Message';
+    btn.disabled = false;
+    showFormError('Failed to send. Please call us directly at (903) 522-3992.');
+  }
+}
+
+// ── SECRET ADMIN ACCESS ──────────────────────────────────────
+(function() {
+
+  // DESKTOP: type "r3admin" anywhere on the page
+  const SECRET = 'r3admin';
+  let buffer = '';
+  let kbTimer = null;
+
+  document.addEventListener('keydown', function(e) {
+    if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+    buffer += e.key.toLowerCase();
+    if (buffer.length > SECRET.length) buffer = buffer.slice(-SECRET.length);
+    clearTimeout(kbTimer);
+    kbTimer = setTimeout(() => { buffer = ''; }, 2000);
+    if (buffer === SECRET) {
+      buffer = '';
+      window.location.href = 'admin.html';
+    }
+  });
+
+  // MOBILE: triple-tap the logo within 1.5 seconds
+  let tapCount  = 0;
+  let tapTimer  = null;
+  const TAPS    = 3;
+  const TAP_WIN = 1500;
+
+  function setupLogoTap() {
+    const logo = document.querySelector('.nav-logo');
+    if (!logo) return;
+
+    logo.addEventListener('touchend', function(e) {
+      tapCount++;
+      clearTimeout(tapTimer);
+
+      if (tapCount >= TAPS) {
+        tapCount = 0;
+        e.preventDefault();
+        window.location.href = 'admin.html';
+        return;
+      }
+
+      tapTimer = setTimeout(() => { tapCount = 0; }, TAP_WIN);
+    }, { passive: false });
+  }
+
+  // Run on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupLogoTap);
+  } else {
+    setupLogoTap();
+  }
+
+})();
+</script>
+</body>
+</html>
